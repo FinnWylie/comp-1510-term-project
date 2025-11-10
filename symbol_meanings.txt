@@ -1,18 +1,18 @@
---Player icons--
+---Player icons---
  ᐃ moving north
  ᐁ moving south
  ᐅ moving west
  ᐊ moving west
 
---Map icons--
+---Map icons---
 `  ` Empty space
 `  `
- ## Planet (~75% chance of death)
- @@ Spaceport (able to land)
- §§ Sun (100% chance of death)
- :: Planetary rings (25% chance of death)
+ ## Planet (death)
+ @@ Spaceport (able to land if move onto it at a speed of 1, (else death))
+ §§ Sun (death)
+ :: Planetary rings (2/3 chance of death at speeds > 1 (else 0%))
 
---Game map for reference--
+---Game map for reference---
 Y\X 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19
 00 `  `  `  `@@`  `  `  `  `  `  `  `  `  `  `  `  `  `  `  `  `
 01 `  `  `  `  `  `  `  `  `##`##`  `  `  `  `  `  `  `  `  `  `
