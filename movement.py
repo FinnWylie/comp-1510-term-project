@@ -23,11 +23,11 @@ def move_character(character, board, speed):
 
 def crash_ship(crash_information):  # crash information in format (location, True)
     if crash_information[0] == 'rings':
-        print("You know flying through the rings at speed is dangerous, but you do it anyway. As the chunks of "
-              "rock streak by the cockpit windows, you realize that your skill isn't the only thing that matters "
-              "anymore, you're gonna need some luck. Actually probably a lot of luck.")
         if random.randint(1, 3) == 3:
-            print("Your hands slip on the controls, slick with sweat. You get the urge to wipe them on your pants, but "
+            print("You know flying through the rings at speed is dangerous, but you do it anyway. As the chunks of "
+                  "rock streak by the cockpit windows, you realize that your skill isn't the only thing that matters "
+                  "anymore, you're gonna need some luck. Actually probably a lot of luck.\n\n"
+                  "Your hands slip on the controls, slick with sweat. You get the urge to wipe them on your pants, but "
                   "you know that that will definitely kill you. Focus. Focus. You have to focus. You can make it "
                   "through. Suddenly the gray streaks around you disappear, replaced by the deep blue water and bright "
                   "white clouds of the ocean planet Sors. You realize that you somehow made it through completely "
@@ -36,7 +36,10 @@ def crash_ship(crash_information):  # crash information in format (location, Tru
                   "You can't think about that, you're not ready to risk dying again - yet.")
             return False
         else:
-            print("Your thoughts end there, stopped by an asteroid. No one will bother to salvage your ship as it's "
+            print("You know flying through the rings at speed is dangerous, but you do it anyway. As the chunks of "
+                  "rock streak by the cockpit windows, you realize that your skill isn't the only thing that matters "
+                  "anymore, you're gonna need some luck. Actually probably a lot of luck.\n\n"
+                  "Your thoughts end there, stopped by an asteroid. No one will bother to salvage your ship as it's "
                   "too destroyed to be worth anything to them. That means your body will be left here too, floating "
                   "disfigured, in the cold expanse - forever.")
             return True

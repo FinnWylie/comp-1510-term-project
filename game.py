@@ -9,19 +9,19 @@ def game():
     ship_name = get_new_ship_name()
     character = make_character(ship_name)
     intro_story_text()
-    trips_completed = 0  # 1 = lvl 2, 2 = lvl 3, 3 = lvl 4, 5 = win
-    ship_level = 1  # lvl1 just move (sm trip), lvl2 dive (md trip), lvl3 speed(lg trip), lvl4 more speed (2 trip), win
-    while 0 < character["current_hp"] and trips_completed < 5:
-        speed = update_move_speed(ship_level)
+    # trips_completed = 0  # 1 = lvl 2, 2 = lvl 3, 3 = lvl 4, 5 = win
+    # ship_level = 1  # lvl1 just move (sm trip), lvl2 dive (md trip), lvl3 speed(lg trip), lvl4 more speed (2 trip) win
+    while 0 < character["current_hp"] and character["trips_completed"] < 5:
+        speed = update_move_speed(character["ship_level"])
         if 0 < speed:
             move_character(character, board, speed)  # will call check for collision
         else:
             next_action = get_desired_action()
-            do_action(next_action, character)  # (north, south, east, west),(dive, surface),(dock, leave, repair), help
+            do_action(next_action, character)  # (north, south, east, west),(dive, surface),(dock, leave), help, speed
 
             direction = update_move_direction()  # could be called by do action?
-    if 5 < trips_completed:
-        print("win woo!")
+    if 5 < character["trips_completed"]:
+        print("you win!")
     else:
         print("you died")
 
@@ -129,8 +129,8 @@ def make_character(ship_name):  # doctest not working
     {"level": 1, "location": (0, 0), "HP": 10, "speed": 0, "direction": "north", "overworld": True,
      "ship_name": "ship_01}
     """
-    return {"level": 1, "location": (14, 18), "current_hp": 10, "speed": 0, "direction": "north", "overworld": True,
-            "ship_name": ship_name}
+    return {"ship_level": 1, "location": (14, 18), "speed": 0, "direction": "north", "overworld": True,
+            "ship_name": ship_name, "trips_completed": 0}
 
 
 def intro_story_text():
