@@ -34,7 +34,7 @@ def crash_ship(crash_information):  # crash information in format (location, Tru
                   "unharmed. After that many close calls, you decide that you are never doing that again. Well at "
                   "least not at that high of a speed, maybe if you put your throttle as low as it could go... No. "
                   "You can't think about that, you're not ready to risk dying again - yet.")
-            return False
+            return (False, 'rings')
         else:
             print("You know flying through the rings at speed is dangerous, but you do it anyway. As the chunks of "
                   "rock streak by the cockpit windows, you realize that your skill isn't the only thing that matters "
@@ -42,11 +42,11 @@ def crash_ship(crash_information):  # crash information in format (location, Tru
                   "Your thoughts end there, stopped by an asteroid. No one will bother to salvage your ship as it's "
                   "too destroyed to be worth anything to them. That means your body will be left here too, floating "
                   "disfigured, in the cold expanse - forever.")
-            return True
+            return (True, 'rings')
     elif crash_information[0] == 'spaceport':
         print("Your spacecraft smashes into the spaceport, destroyed on impact. The spaceport is badly damaged, and "
               "several thousand people are injured. Your name won't be remembered, but your recklessness sure will be.")
-        return True
+        return (True, 'spaceport')
     elif crash_information[0] == 'planet':
         print("You gape in wonder at the planet growing in front of you, soon you can't even see the blackness of "
               "space on the peripherals of your vision. Turning your ship away, you fire your thrusters, before you "
@@ -57,7 +57,7 @@ def crash_ship(crash_information):  # crash information in format (location, Tru
               "growing in size, ever so slightly. After several more minutes of trying anything you can think of, "
               "you turn your ship back around to face the planet. If you're going to die on re-entry, at least you'll "
               "give yourself a nice view.")
-        return True
+        return (True, 'planet')
     else:  # sun
         print("This is the first time you've flow this ship using only it's cameras. A bright pale orange light leaks "
               "through the cracks of the heavy, metal, sun-shade panels covering the windows. One of the camera feeds "
@@ -82,7 +82,7 @@ def crash_ship(crash_information):  # crash information in format (location, Tru
               "enough to see with the lights on now. It's not long till it or another part of your ship gives out from "
               "the heat. You realize dryly, that you are quite literally \"going into the light\". Well, at least you "
               "and your spacecraft won't be floating around forever, lost as another piece of space junk.")
-        return True
+        return (True, 'sun')
 
 
 def check_player_location(character, board, speed):
