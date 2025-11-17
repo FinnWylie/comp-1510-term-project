@@ -1,38 +1,44 @@
 """
 Findlay Wylie COMP-1510 Term Project
 """
+from story_text_output import *
 
 
+# trips_completed = 0  # 1 = lvl 2, 2 = lvl 3, 3 = lvl 4, 5 = win
+# ship_level = 1  # lvl1 just move (sm trip), lvl2 dive (md trip), lvl3 speed(lg trip), lvl4 more speed (2 trip) win
+
+
+# maybe I make a tutorial mission outside the main gameplay loop, could have it as a game mode, same with infinite ver
 def game():
     board = make_board()
     direction = 'north'
     ship_name = get_new_ship_name()
     character = make_character(ship_name)
-    intro_story_text()
+    print_basic_tutorial()
+    print_into_text()
+    final_boss = False
     game_being_played = True
-    # trips_completed = 0  # 1 = lvl 2, 2 = lvl 3, 3 = lvl 4, 5 = win
-    # ship_level = 1  # lvl1 just move (sm trip), lvl2 dive (md trip), lvl3 speed(lg trip), lvl4 more speed (2 trip) win
     while game_being_played:
-        if character["trips_completed"] < 5:
-            speed = update_move_speed(character["ship_level"])
-            if 0 < speed:
-                move_character(character, board, speed)  # will call check for collision
-            else:
-                next_action = get_desired_action()
-                do_action(next_action, character)  # (north, south, east, west),(dive, surface),(dock, leave), help, speed
-
-                direction = update_move_direction()  # could be called by do action?
-        if 5 < character["trips_completed"]:
-            print("you win!")
+        if character["trips_completed"] == 5:
+            final_boss = True
+        speed = update_move_speed(character["ship_level"])
+        if speed == 0:
+            next_action = get_desired_action()
+            do_action(next_action, character)  # (north, south, east, west),(dive, surface),(dock, leave), help, speed
         else:
-            print("you died")
+            move_character(character, board, speed)  # will call check for collision
+
+    # direction = update_move_direction()  # could be called by do action?
 
 
+# TODO - check if this function needs doctests or unit tests
+# maybe remove this function?
 def kill_player(location):
     with open(f'story_text/crash_{location}.txt') as death_message:
         print(death_message.read())
 
 
+# TODO - check if this function needs doctests or unit tests
 def make_board():
     return {(0, 0): 'empty', (1, 0): 'empty', (2, 0): 'empty', (3, 0): 'spaceport', (4, 0): 'empty', (5, 0): 'empty',
             (6, 0): 'empty', (7, 0): 'empty', (8, 0): 'empty', (9, 0): 'empty', (10, 0): 'empty', (11, 0): 'empty',
@@ -108,6 +114,7 @@ def make_board():
             (18, 19): 'planet', (19, 19): 'empty'}
 
 
+# TODO - check if this function needs doctests or unit tests
 def get_new_ship_name():
     """
     Returns an input string from the user as a spacecraft name.
