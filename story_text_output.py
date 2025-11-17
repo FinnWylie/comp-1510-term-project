@@ -48,22 +48,28 @@ def print_into_text():
 # TODO - check if this function needs doctests or unit tests
 def print_death_message(location):
     """
-    Prints out a death message one line at a time on player input.
+    Prints out a death message one line at a time on player input. Then returns True/False.
 
     The death message is dependent on the location that the player died at.
+    If the location is 'rings_safe', False is returned.
 
-    :param location: location of player death
+    :param location: Location of player death
     :precondition: 'text_files/crash_{location}.txt' must exist
     :postcondition: The text file will be printed to the screen if the player chose not to skip it
+    :return: True/False if the player died in the message
     """
     with open(f'text_files/crash_{location}.txt') as death_message:
         message_lines_list = [_ for _ in death_message.read().split("\n")]
         for line in message_lines_list:
             print(line, end="")
             input().endswith("")
-    with open('text_files/game_over_ascii_art.txt') as game_over_text:
-        print(game_over_text.read())
     print("-" * 100, "\n")
+    if location == 'rings_safe':
+        return False
+    else:
+        with open('text_files/game_over_ascii_art.txt') as game_over_text:
+            print(game_over_text.read())
+        return True
 
 
 def main():
