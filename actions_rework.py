@@ -36,23 +36,6 @@ def get_desired_action(board, character):  # (north, south, east, west),(dive, s
         else:
             continue
 
-    #     if desired_action == 'speed':  # handle speed actions
-    #         desired_speed = str(input("Input a speed to go.\n")).strip().lower()
-    #         if desired_speed in possible_actions[f'actions_speed_level_{character["ship_level"]}']:  # check valid speed
-    #             return [desired_action, desired_speed]
-    #         else:
-    #             print(f'Please enter one of the following values: '
-    #                   f'{possible_actions[f'actions_speed_level_{character["ship_level"]}']}')
-    #         continue
-    #     elif desired_action in possible_actions[f'actions_underspace'] and character['overworld'] is False:  # undrspace
-    #         return [desired_action]
-    #     elif desired_action in possible_actions[f'actions_{board[(character['location'])]}']:  # check for anything else
-    #         return [desired_action]
-    #     else:
-    #         print(f'Please enter one of the following actions: '
-    #               f'{possible_actions[f'actions_{board[(character['location'])]}']}')
-    #         continue
-    # return None
 
 
 # TODO - check if this function needs doctests or unit tests
