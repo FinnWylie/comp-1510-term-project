@@ -5,46 +5,41 @@ import random
 
 
 # TODO - check if this function needs doctests or unit tests
-def move_character(character, board, speed):
-    for each_space_moved in range(1, speed + 1):
+def move_character(character, board):
+    """
+
+    :param character:
+    :param board:
+    :precondition:
+    :postcondition:
+    :return:
+    """
+    for each_space_moved in range(1, character['speed'] + 1):
         if character['direction'] == 'north':
-            character["location"][1] -= speed
+            character["location"][1] -= 1
         elif character['direction'] == 'south':
-            character["location"][1] += speed
+            character["location"][1] += 1
         elif character['direction'] == 'east':
-            character["location"][0] += speed
-        else:
-            character["location"][0] -= speed
-        check_for_crash = check_player_location(character, board, speed)
+            character["location"][0] += 1
+        else:  # move character 1 space west
+            character["location"][0] -= 1
+        check_for_crash = check_player_location(character, board)
         if not check_for_crash[1]:
             continue
         else:
-            crash_ship(check_for_crash)
+            return crash_ship(check_for_crash)
 
 
 # TODO - check if this function needs doctests or unit tests
 def crash_ship(crash_information):  # crash information in format (location, True)
     if crash_information[0] == 'rings':
-        if random.randint(1, 3) == 3:
-            print("You know flying through the rings at speed is dangerous, but you do it anyway. As the chunks of "
-                  "rock streak by the cockpit windows, you realize that your skill isn't the only thing that matters "
-                  "anymore, you're gonna need some luck. Actually probably a lot of luck.\n\n"
-                  "Your hands slip on the controls, slick with sweat. You get the urge to wipe them on your pants, but "
-                  "you know that that will definitely kill you. Focus. Focus. You have to focus. You can make it "
-                  "through. Suddenly the gray streaks around you disappear, replaced by the deep blue water and bright "
-                  "white clouds of the ocean planet Sors. You realize that you somehow made it through completely "
-                  "unharmed. After that many close calls, you decide that you are never doing that again. Well at "
-                  "least not at that high of a speed, maybe if you put your throttle as low as it could go... No. "
-                  "You can't think about that, you're not ready to risk dying again - yet.")
-            return 'rings_safe'
-        else:
-            print("You know flying through the rings at speed is dangerous, but you do it anyway. As the chunks of "
-                  "rock streak by the cockpit windows, you realize that your skill isn't the only thing that matters "
-                  "anymore, you're gonna need some luck. Actually probably a lot of luck.\n\n"
-                  "Your thoughts end there, stopped by an asteroid. No one will bother to salvage your ship as it's "
-                  "too destroyed to be worth anything to them. That means your body will be left here too, floating "
-                  "disfigured, in the cold expanse - forever.")
-            return 'rings'
+        print("You know flying through the rings at speed is dangerous, but you do it anyway. As the chunks of "
+              "rock streak by the cockpit windows, you realize that your skill isn't the only thing that matters "
+              "anymore, you're gonna need some luck. Actually probably a lot of luck.\n\n"
+              "Your thoughts end there, stopped by an asteroid. No one will bother to salvage your ship as it's "
+              "too destroyed to be worth anything to them. That means your body will be left here too, floating "
+              "disfigured, in the cold expanse - forever.")
+        return 'rings'
     elif crash_information[0] == 'spaceport':
         print("Your spacecraft smashes into the spaceport, destroyed on impact. The spaceport is badly damaged, and "
               "several thousand people are injured. Your name won't be remembered, but your recklessness sure will be.")
@@ -88,19 +83,32 @@ def crash_ship(crash_information):  # crash information in format (location, Tru
 
 
 # TODO - check if this function needs doctests or unit tests
-def check_player_location(character, board, speed):
-    if speed == 1 and board[(character['location'])] == 'spaceport':
+def check_player_location(character, board):
+    if character['speed'] == 1 and board[tuple(character['location'])] == 'spaceport':
         return ('spaceport', False)
-    elif speed == 1 and board[(character['location'])] == 'rings':
+    elif character['speed'] == 1 and board[tuple(character['location'])] == 'rings':
         return ('rings', False)
     else:
-        if board[(character['location'])] == 'spaceport':
+        if board[tuple(character['location'])] == 'spaceport':
             return ('spaceport', True)
-        elif board[(character['location'])] == 'planet':
+        elif board[tuple(character['location'])] == 'planet':
             return ('planet', True)
-        elif board[(character['location'])] == 'sun':
+        elif board[tuple(character['location'])] == 'sun':
             return ('sun', True)
-        elif board[(character['location'])] == 'rings':
+        elif board[tuple(character['location'])] == 'rings':
             return ('rings', True)
         else:  # board empty
             return ('space', False)
+
+
+character = {'ship_level': 1, 'location': [2, 1], 'speed': 2, 'direction': 'west', 'overworld': True}
+board = {(0, 0): 'empty', (1, 0): 'empty', (2, 0): 'empty', (0, 1): 'planet', (1, 1): 'spaceport', (2, 1): 'rings',
+         (0, 2): 'sun', (1, 2): 'empty', (2, 2): 'empty'}
+
+
+def main():
+    move_character(character, board)
+
+
+if __name__ == '__main__':
+    main()
