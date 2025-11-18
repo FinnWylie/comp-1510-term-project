@@ -69,10 +69,14 @@ def board_generator():
             x_counter += 1
         y_counter += 1
         x_counter = 0
+    # print(game_board)  # because I always seem to end up needing to reprint it
     return game_board
 
 
 def main():
+    """
+    Drive the program.
+    """
     board_generator()
 
 
