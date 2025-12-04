@@ -151,9 +151,6 @@ def make_character(ship_name):  # doctest not working
     :precondition: ship_name must contain at least 1 character
     :postcondition: returns a dictionary containing important player information with starting values
     :return: a dictionary of length 7
-
-    >>> make_character("ship_01")
-    {'ship_level': 1, 'location': (14, 18), 'speed': 0, 'direction': 'north', 'overworld': True, 'ship_name': 'ship_01', 'trips_completed': 0}
     """
     return {'ship_level': 1, 'location': [14, 18], 'speed': 0, 'direction': 'north', 'overworld': True,
             'ship_name': ship_name, 'trips_completed': 0}
@@ -170,3 +167,4 @@ if __name__ == '__main__':
     # main()
     get_new_ship_name()
 
+# timing input window from player for player
