@@ -4,28 +4,6 @@ from __init__ import POSSIBLE_ACTIONS_CONSTANT
 
 
 # TODO - check if this function needs doctests or unit tests
-# (north, south, east, west),(dive, surface),(dock, leave), help, speed
-def get_desired_action(board: dict, character: dict) -> tuple:
-    invalid_action = True
-    while invalid_action:
-        desired_action = input("Input an action.\n").strip().lower()
-        if 'help' in desired_action:
-            action_help(board, character, action_type="general")
-            continue
-        elif 'speed' in desired_action:
-            validation_result = get_speed(board, character)
-        else:
-            validation_result = validate_action(board, character, desired_action)
-
-        if validation_result:
-            return validation_result
-        else:
-            print("That is not a valid action you can take. Enter 'help' to see a list of currently possible actions.")
-            continue
-    return False
-
-
-# TODO - check if this function needs doctests or unit tests
 # maybe combat in the future??
 def action_help(board: dict, character: dict, action_type: str):
     """
@@ -42,8 +20,10 @@ def action_help(board: dict, character: dict, action_type: str):
                    'empty_pirate', 'empty_neutral', 'empty_empire', 'spaceport', 'planet', 'sun', 'rings'
     :precondition: character must be a dictionary
     :precondition: character must contain the key value pairs: level and an int, overworld and True/False
-    :precondition: Character must contain the key 'ship_level' with a value as an integer from 1 to 4
-    :precondition: Character must contain the key 'overworld' with a value of True/False
+    :precondition: character must contain the key 'ship_level' with a value as an integer from 1 to 4
+    :precondition: character must contain the key 'overworld' with a value of True/False
+    :precondition: action_type must be a string
+    :precondition: action_type must have the value of: 'general' or 'speed'
     :postcondition: Player will be informed of their possible actions to take.
     """
     if action_type == 'general':
@@ -94,7 +74,7 @@ def get_speed(board: dict, character: dict) -> tuple:
     :postcondition: the player's speed will be returned if valid
     :postcondition: the player will be prompted for another speed if the input is invalid
     :postcondition: the player will be provided with help info if 'help' is entered
-    :return: either a tuple of (True, desired_speed) or False
+    :return: a tuple of (True, desired_speed)
     """
     invalid_speed = True
     while invalid_speed:
@@ -111,7 +91,7 @@ def get_speed(board: dict, character: dict) -> tuple:
                 return (True, desired_speed)
             else:
                 continue
-    return None
+    return None  # is this necessary??????
 
 
 # TODO - ask Chris about doctests and printed things creating errors
@@ -157,6 +137,47 @@ def validate_speed(character: dict, desired_speed: int) -> tuple:
         print(f'Entered speed must be one of the following {possible_speeds[
             f'actions_speed_{character['ship_level']}']}. Enter \'help\' for more information.')
         return False
+
+
+# TODO - check if this function needs doctests or unit tests
+# (north, south, east, west),(dive, surface),(dock, leave), help, speed
+def get_desired_action(board: dict, character: dict) -> tuple:
+    # TODO - unconfirmed if all info is accurate until all called function's docstrings are completed
+    """
+    Asks the player for input of a desired action.
+
+    :param board: A dictionary of the board information
+    :param character: A dictionary of character information
+    :precondition: board must contain
+    :precondition: board be dictionary
+    :precondition: board must have coordinates of type tuple, containing two integers as keys
+    :precondition: board must have and space information of type string as values
+    :precondition: board space values must be one of the following:
+                   'empty_pirate', 'empty_neutral', 'empty_empire', 'spaceport', 'planet', 'sun', 'rings'
+    :precondition: character must be a dictionary
+    :precondition: character must contain the key value pairs: level and an int, overworld and True/False
+    :precondition: Character must contain the key 'ship_level' with a value as an integer from 1 to 4
+    :precondition: Character must contain the key 'overworld' with a value of True/False
+    :postcondition: Player will be informed of their possible actions to take.
+    :return: a tuple of (True, desired_speed)
+    """
+    invalid_action = True
+    while invalid_action:
+        desired_action = input("Input an action.\n").strip().lower()
+        if 'help' in desired_action:
+            action_help(board, character, action_type="general")
+            continue
+        elif 'speed' in desired_action:
+            validation_result = get_speed(board, character)
+        else:
+            validation_result = validate_action(board, character, desired_action)
+
+        if validation_result:
+            return validation_result
+        else:
+            print("That is not a valid action you can take. Enter 'help' to see a list of currently possible actions.")
+            continue
+    return False
 
 
 # TODO - check if this function needs doctests or unit tests
