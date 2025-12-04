@@ -1,3 +1,8 @@
+# TODO - give file docstring
+
+from __init__ import POSSIBLE_ACTIONS_CONSTANT
+
+
 # TODO - check if this function needs doctests or unit tests
 # (north, south, east, west),(dive, surface),(dock, leave), help, speed
 def get_desired_action(board: dict, character: dict) -> tuple:
@@ -5,9 +10,10 @@ def get_desired_action(board: dict, character: dict) -> tuple:
     while invalid_action:
         desired_action = input("Input an action.\n").strip().lower()
         if 'help' in desired_action:
-            validation_result = action_help(desired_action)
+            action_help(board, character, action_type="general")
+            continue
         elif 'speed' in desired_action:
-            validation_result = get_speed(character)
+            validation_result = get_speed(board, character)
         else:
             validation_result = validate_action(board, character, desired_action)
 
@@ -20,16 +26,62 @@ def get_desired_action(board: dict, character: dict) -> tuple:
 
 
 # TODO - check if this function needs doctests or unit tests
-def action_help(action_type):  # general for all, speed for speed, idk if spaceport is one, maybe combat in the future??
+# maybe combat in the future??
+def action_help(board: dict, character: dict, action_type: str):
+    """
+     Prints helpful information to the player that is relevant to their location.
+
+    :param board: A dictionary of the board information
+    :param character: A dictionary of character information
+    :param action_type: A well formatted string
+    :precondition: board must contain
+    :precondition: board be dictionary
+    :precondition: board must have coordinates of type tuple, containing two integers as keys
+    :precondition: board must have and space information of type string as values
+    :precondition: board space values must be one of the following:
+                   'empty_pirate', 'empty_neutral', 'empty_empire', 'spaceport', 'planet', 'sun', 'rings'
+    :precondition: character must be a dictionary
+    :precondition: character must contain the key value pairs: level and an int, overworld and True/False
+    :precondition: Character must contain the key 'ship_level' with a value as an integer from 1 to 4
+    :precondition: Character must contain the key 'overworld' with a value of True/False
+    :postcondition: Player will be informed of their possible actions to take.
+    """
+    if action_type == 'general':
+        if 'empty' in board[(character['location'])]:
+            print(f'You are in space. '
+                  f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_empty']}.\n'
+                  f'To enter Underspace: ensure your speed is 0, then take the \'dive\' action.\n'
+                  f'To change your direction: ensure your speed is 0, then enter a new direction.\n'
+                  f'To change your speed: enter \'speed\' and when prompted enter your desired speed as an integer.')
+        elif 'spaceport' in board[(character['location'])]:
+            print(f'You are at a Spaceport. '
+                  f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_spaceport']}.\n'
+                  f'To enter the spaceport menu: ensure your speed is 0, then enter \'dock\'.\n'
+                  f'To return to space: enter \'leave\'.')
+        elif character['overworld'] is False:
+            print(f'You are in Underspace. '
+                  f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_underspace']}.\n'
+                  f'To change your direction: ensure your speed is 0, then enter a new direction.\n'
+                  f'To change your speed: enter \'speed\' and when prompted enter your desired speed as an integer.'
+                  f'To return to the overworld": ensure your speed is 0, then take the \'surface\' action. '
+                  f'Please take care to ensure you do not surface in the same location as another object.')
+    elif action_type == 'speed':
+        print(f'Your current speed is {character['speed']}. '
+              f'The speeds you are able to go are: {POSSIBLE_ACTIONS_CONSTANT[
+                  f'actions_speed_{character['ship_level']}']}.\n'
+              f'To change direction, enter or exit underspace, dock at a spaceport your speed must be 0.\n'
+              f'If you wish to return to the general action input, enter the speed \'0\'.')
+    else:
+        print("main else block of action help hit somehow...")  # TODO - Does this block need to stay???
+        pass
     # all_actions = []
     # help_term = str(desired_action)[str(desired_action).find('help') + 4:].strip()
     # for action in all_actions if action in help_term:
-    pass
 
 
 # TODO - add help call
 # TODO - check if this function needs doctests or unit tests
-def get_speed(character: dict) -> tuple:
+def get_speed(board: dict, character: dict) -> tuple:
     """
     Gets input from the player of their desired speed.
 
@@ -51,8 +103,7 @@ def get_speed(character: dict) -> tuple:
             int(desired_speed)
         except ValueError:
             if desired_speed.lower() == 'help':
-                # action_help('speed')  # call with origin action name (for sub actions)
-                pass
+                action_help(board, character, action_type="speed")
             else:
                 print("Speed must be an integer.")
         else:
