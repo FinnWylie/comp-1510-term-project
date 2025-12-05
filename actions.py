@@ -103,11 +103,14 @@ def validate_speed(character: dict, desired_speed: int) -> tuple:
     If desired_speed is not in the available range the player will be informed with information of the available speeds
     and how to access the 'help' documentation.
 
+    If the speed is not in the allowed range, 0 will be returned in the place of desired_speed.
+
     :param character: a dictionary that contains the key 'ship_level'
     :param desired_speed: an integer
     :precondition: the value of character['ship_level'] must be of type integer
     :precondition: the value of character['ship_level'] must be between 1 and 4 inclusive
     :precondition: desired_speed must be an integer
+    :precondition: desired_speed must be equal to or greater than 0
     :postcondition: the player's speed will be returned if valid
     :postcondition: False will be returned if the input is invalid
     :postcondition: the player will be provided with helpful info if an invalid speed is entered
