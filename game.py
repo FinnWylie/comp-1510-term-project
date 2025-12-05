@@ -24,7 +24,7 @@ def game():
         speed = update_move_speed(character["ship_level"])
         if speed == 0:
             next_action = get_desired_action()
-            do_action(next_action, character)  # (north, south, east, west),(dive, surface),(dock, leave), help, speed
+            do_action(next_action, character)  # (north, south, east, west),(dive, surface),(dock), help, speed
         else:
             move_character(character, board, speed)  # will call check for collision
 
