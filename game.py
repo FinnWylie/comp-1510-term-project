@@ -1,7 +1,9 @@
 """
 Findlay Wylie COMP-1510 Term Project
 """
-from story_text_output import *
+from story_text_output import print_basic_tutorial, print_into_text
+from movement import move_character
+from actions import get_desired_action, do_action, get_speed
 
 
 # trips_completed = 0  # 1 = lvl 2, 2 = lvl 3, 3 = lvl 4, 5 = win
@@ -11,23 +13,23 @@ from story_text_output import *
 # maybe I make a tutorial mission outside the main gameplay loop, could have it as a game mode, same with infinite ver
 def game():
     board = make_board()
-    direction = 'north'
-    ship_name = get_new_ship_name()
-    character = make_character(ship_name)
-    print_basic_tutorial()
-    print_into_text()
+    character = make_character('a')
+    # ship_name = get_new_ship_name()
+    # character = make_character(ship_name)
+    # print_basic_tutorial()
+    # print_into_text()
     final_boss = False
     game_being_played = True
     while game_being_played:
         if character["trips_completed"] == 5:
             final_boss = True
-        speed = update_move_speed(character["ship_level"])
-        if speed == 0:
-            next_action = get_desired_action()
-            do_action(next_action, character)  # (north, south, east, west),(dive, surface),(dock), help, speed
+        if character['speed'] == 0:
+            next_action = get_desired_action(board, character)
+            do_action(next_action, character, board)  # (north, south, east, west),(dive, surface),(dock), help, speed
         else:
-            move_character(character, board, speed)  # will call check for collision
-
+            if not move_character(character, board):  # will call check for collision
+                break  # move character returns false if the player dies, break exits the game.
+            do_action(get_speed(board, character), character, board)
     # direction = update_move_direction()  # could be called by do action?
 
 
@@ -128,8 +130,7 @@ def get_new_ship_name():
     unconfirmed_name = True
     while unconfirmed_name:
         spacecraft_name = input("Choose a name for your spacecraft: ")
-        if input(f'Are you sure you want to name your spacecraft {spacecraft_name}? '
-                 f'Enter yes or no.\n').lower().strip() == "yes":
+        if input(f'Enter \'yes\' to name your spacecraft \'{spacecraft_name}\'\n').lower().strip() == "yes":
             return spacecraft_name
         else:
             continue
@@ -138,7 +139,7 @@ def get_new_ship_name():
 
 # TODO - check if this function needs doctests or unit tests
 # TODO - Ask about issue of doctest not working without going over line length limit
-def make_character(ship_name):  # doctest not working
+def make_character(ship_name):
     """
     Returns a dictionary with key-value pairs of all the player information needed over the game.
 
@@ -152,7 +153,7 @@ def make_character(ship_name):  # doctest not working
     :postcondition: returns a dictionary containing important player information with starting values
     :return: a dictionary of length 7
     """
-    return {'ship_level': 1, 'location': [14, 18], 'speed': 0, 'direction': 'north', 'overworld': True,
+    return {'ship_level': 1, 'location': (14, 18), 'speed': 0, 'direction': 'north', 'overworld': True,
             'ship_name': ship_name, 'trips_completed': 0}
 
 
@@ -164,7 +165,6 @@ def main():
 
 
 if __name__ == '__main__':
-    # main()
-    get_new_ship_name()
+    main()
 
 # timing input window from player for player
