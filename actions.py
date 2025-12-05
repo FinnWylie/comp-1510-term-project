@@ -88,7 +88,7 @@ def get_speed(board: dict, character: dict) -> tuple:
                 print("Speed must be an integer.")
         else:
             if validate_speed(character, int(desired_speed)):
-                return (True, desired_speed)
+                return (True, int(desired_speed))
             else:
                 continue
     return (None, None)  # This code can never be reached. This is to appease pycharm warnings.
