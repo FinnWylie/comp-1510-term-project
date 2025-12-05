@@ -40,7 +40,7 @@ def action_help(board: dict, character: dict, action_type: str):
             print(f'You are at a Spaceport. '
                   f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_spaceport']}.\n'
                   f'To enter the spaceport menu: ensure your speed is 0, then enter \'dock\'.\n'
-                  f'To return to space: enter \'leave\'.')
+                  f'To return to space: enter a direction, then increase your speed.')
         elif character['overworld'] is False:
             print(f'You are in Underspace. '
                   f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_underspace']}.\n'
@@ -87,7 +87,7 @@ def get_speed(board: dict, character: dict) -> tuple:
             else:
                 print("Speed must be an integer.")
         else:
-            if validate_speed(character, int(desired_speed)):
+            if validate_speed(character, int(desired_speed))[0]:
                 return (True, int(desired_speed))
             else:
                 continue
@@ -171,7 +171,7 @@ def get_desired_action(board: dict, character: dict) -> tuple:
         else:
             validation_result = validate_action(board, character, desired_action)
 
-        if validation_result:
+        if validation_result[0]:
             return validation_result
         else:
             print("That is not a valid action you can take. Enter 'help' to see a list of currently possible actions.")
@@ -218,14 +218,40 @@ def validate_action(board: dict, character: dict, desired_action: str) -> tuple:
         else:
             return (False, desired_action)
     else:
-        if 'empty' in board[(character['location'])] and desired_action in POSSIBLE_ACTIONS_CONSTANT[f'actions_empty']:
+        if 'empty' in board[(character['location'])] and desired_action in POSSIBLE_ACTIONS_CONSTANT['actions_empty']:
             return (True, desired_action)
         elif 'spaceport' in board[(character['location'
-                                             ''])] and desired_action in POSSIBLE_ACTIONS_CONSTANT[(f'actions_spaceport'
-                                                                                                    f'')]:
+                                             ''])] and desired_action in POSSIBLE_ACTIONS_CONSTANT[(f''
+                                                                                                    f'actions_spaceport')]:
             return (True, desired_action)
         else:
             return (False, desired_action)
+
+
+# TODO - Complete docstrings
+# TODO - Complete doctests
+# TODO - Complete unittests
+def do_action(next_action: 'tuple', character: dict, board: dict) -> None:
+    if next_action[0]:
+        if next_action[1] in ('north', 'south', 'east', 'west'):
+            character['direction'] = next_action[1]
+        elif next_action[1] in ('dive', 'surface'):
+            character['overworld'] = not character['overworld']
+        elif next_action[1] == 'dock':
+            enter_spaceport(board, character)
+        elif next_action[1] in (0, 1, 2, 3, 4, 5):
+            character['speed'] = next_action[1]
+        else:
+            action_help(board, character, action_type='general')
+
+
+# TODO - Complete docstrings
+# TODO - Complete doctests
+# TODO - Complete unittests
+def enter_spaceport(board: dict, character: dict) -> None:
+    # depending on trips completed, assign different end location. (to a end loctaion key in player dict)
+    # if at end location, complete trip and level player up.
+    pass
 
 
 # allowed_actions_all = ['north', 'south', 'east', 'west', 'speed', 'dive', 'surface', 'dock', 'leave', 'help']
