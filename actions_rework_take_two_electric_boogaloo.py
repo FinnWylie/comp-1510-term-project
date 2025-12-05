@@ -1,9 +1,12 @@
-# TODO - give file docstring
+"""
+This module handles action input requests and validating them as per level and location.
+This module does not handle what happens if a player decides to move into a space that will kill them.
+"""
 
 from __init__ import POSSIBLE_ACTIONS_CONSTANT
 
 
-# TODO - check if this function needs doctests or unit tests
+# TODO - Complete unittests
 # maybe combat in the future??
 def action_help(board: dict, character: dict, action_type: str):
     """
@@ -54,13 +57,9 @@ def action_help(board: dict, character: dict, action_type: str):
     else:
         print("main else block of action help hit somehow...")  # TODO - Does this block need to stay???
         pass
-    # all_actions = []
-    # help_term = str(desired_action)[str(desired_action).find('help') + 4:].strip()
-    # for action in all_actions if action in help_term:
 
 
-# TODO - add help call
-# TODO - check if this function needs doctests or unit tests
+# TODO - Complete unittests
 def get_speed(board: dict, character: dict) -> tuple:
     """
     Gets input from the player of their desired speed.
@@ -69,6 +68,7 @@ def get_speed(board: dict, character: dict) -> tuple:
     If input is 'help', the help documentation is accessed.
     If the speed is valid, True and desired_speed are returned
 
+    :param board: a dictionary of the game board to be passed to action_help()
     :param character: a dictionary that contains the key 'ship_level'
     :precondition: the value of character['ship_level'] must be of type integer
     :postcondition: the player's speed will be returned if valid
@@ -91,11 +91,10 @@ def get_speed(board: dict, character: dict) -> tuple:
                 return (True, desired_speed)
             else:
                 continue
-    return None  # is this necessary??????
+    return (None, None)  # This code can never be reached. This is to appease pycharm warnings.
 
 
-# TODO - ask Chris about doctests and printed things creating errors
-# TODO - check if this function needs doctests or unit tests
+# TODO - Complete unittests
 def validate_speed(character: dict, desired_speed: int) -> tuple:
     """
     Validates that desired_speed is an allowed speed for the player.
@@ -121,34 +120,33 @@ def validate_speed(character: dict, desired_speed: int) -> tuple:
     >>> validate_speed({'ship_level': 4}, 5)
     (True, 5)
     """
-    possible_speeds = {'actions_speed_1': [0, 1, 2],
-                       'actions_speed_2': [0, 1, 2],
-                       'actions_speed_3': [0, 1, 2, 3, 4],
-                       'actions_speed_4': [0, 1, 2, 3, 4, 5]}
-    if character['ship_level'] == 1 and desired_speed in possible_speeds['actions_speed_1']:
+    if character['ship_level'] == 1 and desired_speed in POSSIBLE_ACTIONS_CONSTANT['actions_speed_1']:
         return (True, desired_speed)
-    elif character['ship_level'] == 2 and desired_speed in possible_speeds['actions_speed_2']:
+    elif character['ship_level'] == 2 and desired_speed in POSSIBLE_ACTIONS_CONSTANT['actions_speed_2']:
         return (True, desired_speed)
-    elif character['ship_level'] == 3 and desired_speed in possible_speeds['actions_speed_3']:
+    elif character['ship_level'] == 3 and desired_speed in POSSIBLE_ACTIONS_CONSTANT['actions_speed_3']:
         return (True, desired_speed)
-    elif character['ship_level'] == 4 and desired_speed in possible_speeds['actions_speed_4']:
+    elif character['ship_level'] == 4 and desired_speed in POSSIBLE_ACTIONS_CONSTANT['actions_speed_4']:
         return (True, desired_speed)
     else:
-        print(f'Entered speed must be one of the following {possible_speeds[
+        print(f'Entered speed must be one of the following {POSSIBLE_ACTIONS_CONSTANT[
             f'actions_speed_{character['ship_level']}']}. Enter \'help\' for more information.')
-        return False
+        return (False, 0)
 
 
-# TODO - check if this function needs doctests or unit tests
+# TODO - Complete unittests
 # (north, south, east, west),(dive, surface),(dock, leave), help, speed
 def get_desired_action(board: dict, character: dict) -> tuple:
-    # TODO - unconfirmed if all info is accurate until all called function's docstrings are completed
     """
     Asks the player for input of a desired action.
 
+    If 'help' is input, action_help is called.
+    If 'speed' is input, get_speed is called.
+    If any other string is input, validate_action is called.
+    If any function called returns false, the player will be prompted to input a new action.
+
     :param board: A dictionary of the board information
     :param character: A dictionary of character information
-    :precondition: board must contain
     :precondition: board be dictionary
     :precondition: board must have coordinates of type tuple, containing two integers as keys
     :precondition: board must have and space information of type string as values
@@ -161,8 +159,7 @@ def get_desired_action(board: dict, character: dict) -> tuple:
     :postcondition: Player will be informed of their possible actions to take.
     :return: a tuple of (True, desired_speed)
     """
-    invalid_action = True
-    while invalid_action:
+    while True:
         desired_action = input("Input an action.\n").strip().lower()
         if 'help' in desired_action:
             action_help(board, character, action_type="general")
@@ -177,46 +174,80 @@ def get_desired_action(board: dict, character: dict) -> tuple:
         else:
             print("That is not a valid action you can take. Enter 'help' to see a list of currently possible actions.")
             continue
-    return False
+    return (None, None)  # This code can never be reached. This is to appease pycharm warnings.
 
 
-# TODO - check if this function needs doctests or unit tests
+# TODO - Complete unittests
 def validate_action(board: dict, character: dict, desired_action: str) -> tuple:
-    possible_actions = {'actions_empty': ['north', 'south', 'east', 'west', 'speed', 'dive', 'help'],
-                        'actions_underspace': ['north', 'south', 'east', 'west', 'speed', 'surface', 'help'],
-                        'actions_spaceport': ['dock', 'leave', 'help']}
-    if character['overworld'] is False and desired_action in possible_actions[f'actions_underspace']:
-        return (True, desired_action)
-    elif 'empty' in board[(character['location'])] and desired_action in possible_actions[f'actions_empty']:
-        return (True, desired_action)
-    elif 'spaceport' in board[(character['location'])] and desired_action in possible_actions[f'actions_spaceport']:
-        return (True, desired_action)
+    """
+    Validates that desired_action is an allowed action for the player.
+
+    Actions are locked behind player locations or dimensions.
+    If desired_action is not in the available action list the player will be informed with information of the available
+    actions and how to access the 'help' documentation.
+    If the player enters 'speed', they will enter get_speed().
+
+    :param board: A dictionary of the board information
+    :param character: A dictionary of character information
+    :param desired_action: a string
+    :precondition: board be dictionary
+    :precondition: board must have coordinates of type tuple, containing two integers as keys
+    :precondition: board must have and space information of type string as values
+    :precondition: board space values must be one of the following:
+                   'empty_pirate', 'empty_neutral', 'empty_empire', 'spaceport', 'planet', 'sun', 'rings'
+    :precondition: the value of character['location'] must be a tuple containing two integers representing
+                   coordinates on the game board
+    :precondition: desired_action must be a string
+    :postcondition: True and the player's action will be returned if valid
+    :postcondition: False and the player's action will be returned if the input is invalid
+    :postcondition: the player will be provided with helpful info if an invalid action is entered
+    :return: either a tuple of (True, desired_action) or (False, desired_action)
+
+    >>> validate_action({(0, 0): 'empty'}, {'location': (0, 0), 'overworld': True}, 'east')
+    (True, 'east')
+    >>> validate_action({(0, 0): 'empty'}, {'location': (0, 0), 'overworld': False}, 'dive')
+    (False, 'dive')
+    >>> validate_action({(0, 0): 'spaceport'}, {'location': (0, 0), 'overworld': True}, 'east')
+    (False, 'east')
+    """
+    if character['overworld'] is False:
+        if desired_action in POSSIBLE_ACTIONS_CONSTANT[f'actions_underspace']:
+            return (True, desired_action)
+        else:
+            return (False, desired_action)
     else:
-        return False
+        if 'empty' in board[(character['location'])] and desired_action in POSSIBLE_ACTIONS_CONSTANT[f'actions_empty']:
+            return (True, desired_action)
+        elif 'spaceport' in board[(character['location'
+                                             ''])] and desired_action in POSSIBLE_ACTIONS_CONSTANT[(f'actions_spaceport'
+                                                                                                    f'')]:
+            return (True, desired_action)
+        else:
+            return (False, desired_action)
 
 
 # allowed_actions_all = ['north', 'south', 'east', 'west', 'speed', 'dive', 'surface', 'dock', 'leave', 'help']
 
 
-outer_test_character = {'ship_level': 1, 'location': (0, 0), 'speed': 0, 'overworld': True}
-outer_test_board = {(0, 0): 'empty', (1, 0): 'empty', (0, 1): 'planet', (1, 1): 'spaceport'}
+# outer_test_character = {'ship_level': 1, 'location': (0, 0), 'speed': 0, 'overworld': True}
+# outer_test_board = {(0, 0): 'empty', (1, 0): 'empty', (0, 1): 'planet', (1, 1): 'spaceport'}
+#
+# outer_possible_actions = {'actions_empty': ['north', 'south', 'east', 'west', 'speed', 'dive', 'help'],
+#                           'actions_underspace': ['north', 'south', 'east', 'west', 'speed', 'surface', 'help'],
+#                           'actions_spaceport': ['dock', 'leave', 'help'],
+#                           'actions_speed_1': [0, 1, 2, 'help'],
+#                           'actions_speed_2': [0, 1, 2, 'help'],
+#                           'actions_speed_3': [0, 1, 2, 3, 4, 'help'],
+#                           'actions_speed_4': [0, 1, 2, 3, 4, 5, 'help']}
 
-outer_possible_actions = {'actions_empty': ['north', 'south', 'east', 'west', 'speed', 'dive', 'help'],
-                          'actions_underspace': ['north', 'south', 'east', 'west', 'speed', 'surface', 'help'],
-                          'actions_spaceport': ['dock', 'leave', 'help'],
-                          'actions_speed_1': [0, 1, 2, 'help'],
-                          'actions_speed_2': [0, 1, 2, 'help'],
-                          'actions_speed_3': [0, 1, 2, 3, 4, 'help'],
-                          'actions_speed_4': [0, 1, 2, 3, 4, 5, 'help']}
 
-
-# help needs to be handled
-# what happens after enter speed num
-# print list of available actions 
-# gatekeep dive behind level
-
+# TODO - gatekeep dive behind level
 def main():
-    print(get_desired_action(outer_test_board, outer_test_character))
+    """
+    Drive the program.
+    """
+    pass
+    # print(get_desired_action(outer_test_board, outer_test_character))
 
 
 if __name__ == '__main__':
