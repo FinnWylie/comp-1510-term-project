@@ -135,7 +135,6 @@ def validate_speed(character: dict, desired_speed: int) -> tuple:
 
 
 # TODO - Complete unittests
-# (north, south, east, west),(dive, surface),(dock, leave), help, speed
 def get_desired_action(board: dict, character: dict) -> tuple:
     """
     Asks the player for input of a desired action.
