@@ -8,8 +8,6 @@ from display_map import add_character_to_map
 from story_text_output import print_death_message
 
 
-# TODO - Complete doctests
-# TODO - Complete unittests
 def move_character(character: dict, board: dict) -> bool:
     """
     Moves the character's current location based on their speed.
@@ -23,7 +21,7 @@ def move_character(character: dict, board: dict) -> bool:
     :precondition: character is a dictionary
     :precondition: character contains the key 'direction'
     :precondition: character contains the key 'location'
-    :precondition: board contains tuple of two integers as  a key
+    :precondition: board contains tuples as keys containing two integers
     :precondition: board contains a string of one of the following as a value: 'empty_pirate, 'empty_neutral',
                    'empty_empire', 'spaceport', 'planet', 'sun', 'rings'
     :postcondition: the player will be moved according to their speed
@@ -50,16 +48,48 @@ def move_character(character: dict, board: dict) -> bool:
     return True  # player lived on all spaces
 
 
-# TODO - Complete docstrings
-# TODO - Complete doctests
-# TODO - Complete unittests
-def check_player_location(character, board):
+def check_player_location(character: dict, board: dict) -> tuple:
+    """
+    Returns a tuple with True/False indicating a player died (True is they should die).
+
+    If the character is not in the overworld they cannot run into any obstacles.
+    If the character moves into a spaceport at speed 1 they will survive.
+    If the character moves into rings at speed 1 there is a 50/50 chance they will survive.
+    If they survive, the tuple will return as True, indicating they die, this allows lore text to be printed,
+    however this false death will be caught and avaoided before ending the game
+    A tuple will be returned in the format (True/False, '<location_type>')
+
+    :param character: a dictionary of player information with the keys 'overworld', 'speed', 'location'
+    :param board: a dictionary of board information containing coordinates as keys and location types as values
+    :precondition: character is a dictionary
+    :precondition: character contains the key 'overworld'
+    :precondition: character contains the key 'speed'
+    :precondition: character contains the key 'location' with a value of a tuple containing two integers
+    :precondition: board contains tuples as keys containing two integers
+    :precondition: board contains a string of one of the following as a value: 'spaceport', 'planet', 'sun', 'rings'
+    :precondition: if character['overworld'] is False, they are unable to die to anything
+    :postcondition: if the location of character overlaps with that of an object, True will be returned in a tuple
+    :postcondition: if the location of character overlaps with that of an object, and they are going at a low enough
+                    speed to survive, True will be returned in a tuple, with the value at index 1 being 'rings_safe'
+    :postcondition: if the location of character does not overlap with that of an object, True will be returned in a
+                    tuple
+    :postcondition: the returned tuple will contain of of the following strings at index 1: 'spaceport', 'planet',
+                    'sun', 'rings', 'rings_safe', 'empty'
+    :return: a tuple containing a boolean at index 0, and a string representing the death location at index 1
+
+    >>> check_player_location({'overworld': False}, {(0, 0): 'empty'})
+    (False, 'empty')
+    >>> check_player_location({'location': (0, 0), 'speed': 3, 'overworld': True}, {(0, 0): 'spaceport'})
+    (True, 'spaceport')
+    >>> check_player_location({'location': (0, 0), 'speed': 1, 'overworld': True}, {(0, 0): 'spaceport'})
+    (False, 'spaceport')
+    """
     if not character['overworld']:
-        return (False, 'space')
+        return (False, 'empty')
     if character['speed'] == 1 and board[tuple(character['location'])] == 'spaceport':
         return (False, 'spaceport')
     elif character['speed'] == 1 and board[tuple(character['location'])] == 'rings':
-        return (True, 'rings_safe') if random.randint(1, 2) == 1 else (True, 'rings')
+        return (True, 'rings_safe') if random.randint(1, 2) == 2 else (True, 'rings')  # 1 == death (50/50 odds)
         # need to mention ^^^ in docstrings as it is relevant
     else:
         if board[tuple(character['location'])] == 'spaceport':
@@ -71,7 +101,7 @@ def check_player_location(character, board):
         elif board[tuple(character['location'])] == 'rings':
             return (True, 'rings')
         else:  # board empty
-            return (False, 'space')
+            return (False, 'empty')
 
 
 # TODO - Complete docstrings
