@@ -10,10 +10,8 @@ class Test(TestCase):
            side_effect=['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])
     @patch('sys.stdout', new_callable=io.StringIO)
     def test_check_player_on_board_false(self, mock_output, _):
-        character = {'ship_level': 1, 'location': (50, 23), 'speed': 1, 'direction': 'south', 'overworld': True}
-        board = {(0, 0): 'empty', (1, 0): 'empty', (2, 0): 'empty', (0, 1): 'planet', (1, 1): 'spaceport',
-                 (2, 1): 'rings',
-                 (0, 2): 'sun', (1, 2): 'empty', (2, 2): 'empty'}
+        character = {'location': (5, 3)}
+        board = {(0, 0): 'empty'}
         check_player_on_board(character, board)
         the_game_printed_this = mock_output.getvalue()
         expected_output = ('It\'s always dark in space, but it feels like it is even darker when you are this far from '

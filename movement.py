@@ -104,7 +104,6 @@ def check_player_location(character: dict, board: dict) -> tuple:
             return (False, 'empty')
 
 
-# TODO - Complete unittests
 def check_player_on_board(character: dict, board: dict) -> None:
     """
     Checks if the player's coordinates are located on the board, if not it kills them.
