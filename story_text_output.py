@@ -3,7 +3,6 @@ This file handles printing intro story text and death text
 """
 
 
-# TODO - Complete unittests
 def print_basic_tutorial():
     """
     Prints out a skippable intro tutorial one line at a time after player input.
@@ -24,9 +23,8 @@ def print_basic_tutorial():
     print("-" * 100, "\n")
 
 
-# TODO - Complete docstrings
 # TODO - Complete unittests
-def print_into_text():
+def print_intro_text():
     """
     Prints out a skippable intro text one line at a time on player input.
 
@@ -78,7 +76,7 @@ def main():
     """
     Drive the program.
     """
-    # print_into_text()
+    # print_intro_text()
     pass
 
 
