@@ -4,7 +4,7 @@ Findlay Wylie COMP-1510 Term Project
 import time
 
 from board_generator import board_generator
-from story_text_output import print_basic_tutorial, print_into_text
+from story_text_output import print_basic_tutorial, print_intro_text
 from movement import move_character
 from actions import get_desired_action, do_action, get_speed
 
@@ -20,7 +20,7 @@ def game():
     # ship_name = get_new_ship_name()
     # character = make_character(ship_name)
     # print_basic_tutorial()
-    # print_into_text()
+    # print_intro_text()
     final_boss = False
     add_character_to_map(character)
     while True:
