@@ -29,7 +29,7 @@ def game():
             final_boss = True
         if character['speed'] == 0:
             next_action = get_desired_action(board, character)
-            do_action(next_action, character, board)  # (north, south, east, west),(dive, surface),(dock), help, speed
+            do_action(next_action[1], character, board)  # north, south, east, west, dive, surface, dock, help, speed
         else:
             if not move_character(character, board):  # will call check for collision
                 break  # move character returns false if the player dies, break exits the game.

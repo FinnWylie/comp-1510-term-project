@@ -223,19 +223,37 @@ def validate_action(board: dict, character: dict, desired_action: str) -> tuple:
             return (False, desired_action)
 
 
-# TODO - Complete docstrings
-# TODO - Complete doctests
-# TODO - Complete unittests
-def do_action(next_action: 'tuple', character: dict, board: dict) -> None:
-    if next_action[0]:
-        if next_action[1] in ('north', 'south', 'east', 'west'):
-            character['direction'] = next_action[1]
-        elif next_action[1] in ('dive', 'surface'):
+# TODO - Update docstrings with spaceport logic
+# TODO - Update doctests with spaceport logic
+# TODO - Update unittests with spaceport logic
+def do_action(next_action: str, character: dict, board: dict) -> None:
+    """
+    This function modifies the character dictionary in accordance to next_action.
+
+    'north', 'south', 'east', 'west' will move the player's coordinate one space in that direction.
+    'dive', 'surface' will invert the player's dimension.
+    'dock' will enter the spaceport menu.
+    0, 1, 2, 3, 4, 5 will change the player's speed to that value.
+    Finally, the player's location on the map will be updated.
+
+    :param next_action: a string of the action to do
+    :param character: a dictionary containing the keys 'direction', 'overworld', 'speed'
+    :param board: a dictionary representing the game board
+    :precondition: next_action has one of the following values: 'north', 'south', 'east', 'west', 'dive',
+                   'surface', 'dock',  0, 1, 2, 3, 4, 5
+    :precondition: character['overworld'] must be either True of False
+    :postcondition: character will be updated to reflect next_action
+    :postcondition: add_character_to_map() will be called to display changes of the character's direction
+    """
+    if next_action:
+        if next_action in ('north', 'south', 'east', 'west'):
+            character['direction'] = next_action
+        elif next_action in ('dive', 'surface'):
             character['overworld'] = not character['overworld']
-        elif next_action[1] == 'dock':
+        elif next_action == 'dock':
             enter_spaceport(board, character)
-        elif next_action[1] in (0, 1, 2, 3, 4, 5):
-            character['speed'] = next_action[1]
+        elif next_action in ('0', '1', '2', '3', '4', '5'):
+            character['speed'] = int(next_action)
         else:
             action_help(board, character, action_type='general')
     add_character_to_map(character)
@@ -245,24 +263,13 @@ def do_action(next_action: 'tuple', character: dict, board: dict) -> None:
 # TODO - Complete doctests
 # TODO - Complete unittests
 def enter_spaceport(board: dict, character: dict) -> None:
-    # depending on trips completed, assign different end location. (to a end loctaion key in player dict)
+    # depending on trips completed, assign different end location. (to an end location key in player dict)
     # if at end location, complete trip and level player up.
     pass
 
 
-# allowed_actions_all = ['north', 'south', 'east', 'west', 'speed', 'dive', 'surface', 'dock', 'leave', 'help']
-
-
 # outer_test_character = {'ship_level': 1, 'location': (0, 0), 'speed': 0, 'overworld': True}
 # outer_test_board = {(0, 0): 'empty', (1, 0): 'empty', (0, 1): 'planet', (1, 1): 'spaceport'}
-#
-# outer_possible_actions = {'actions_empty': ['north', 'south', 'east', 'west', 'speed', 'dive', 'help'],
-#                           'actions_underspace': ['north', 'south', 'east', 'west', 'speed', 'surface', 'help'],
-#                           'actions_spaceport': ['dock', 'help'],
-#                           'actions_speed_1': [0, 1, 2, 'help'],
-#                           'actions_speed_2': [0, 1, 2, 'help'],
-#                           'actions_speed_3': [0, 1, 2, 3, 4, 'help'],
-#                           'actions_speed_4': [0, 1, 2, 3, 4, 5, 'help']}
 
 
 # TODO - gatekeep dive behind level
