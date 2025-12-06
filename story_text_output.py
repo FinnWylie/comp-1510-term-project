@@ -3,10 +3,10 @@ This file handles printing intro story text and death text
 """
 
 
-# TODO - check if this function needs doctests or unit tests
+# TODO - Complete unittests
 def print_basic_tutorial():
     """
-    Prints out a skippable intro tutorial one line at a time on player input.
+    Prints out a skippable intro tutorial one line at a time after player input.
 
     :precondition: 'text_files/basic_tutorial.txt' must exist
     :postcondition: The text file will be printed to the screen if the player chose not to skip it
@@ -24,7 +24,8 @@ def print_basic_tutorial():
     print("-" * 100, "\n")
 
 
-# TODO - check if this function needs doctests or unit tests
+# TODO - Complete docstrings
+# TODO - Complete unittests
 def print_into_text():
     """
     Prints out a skippable intro text one line at a time on player input.
@@ -46,9 +47,7 @@ def print_into_text():
 
 
 # TODO - Complete docstrings
-# TODO - Complete doctests
 # TODO - Complete unittests
-# TODO - check if this function needs doctests or unit tests
 def print_death_message(crash_information):
     """
     Prints out a death message one line at a time on player input. Then returns True/False.
