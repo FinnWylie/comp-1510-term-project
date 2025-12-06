@@ -4,7 +4,7 @@ Handles the movement functions from game.py
 import random
 import time
 
-from game import add_character_to_map
+from add_character_to_map import add_character_to_map
 from story_text_output import print_death_message
 
 

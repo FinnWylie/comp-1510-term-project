@@ -47,7 +47,7 @@ class Test(TestCase):
         self.assertEqual(expected_output, the_game_printed_this)
 
     def test_print_death_message_crash_adrift_exists(self):
-        path = pathlib.Path('./text_files/crash_adrift.txt')
+        path = pathlib.Path('../text_files/crash_adrift.txt')
         self.assertTrue(path.is_file())
 
     @patch('builtins.input',
@@ -86,7 +86,7 @@ class Test(TestCase):
         self.assertEqual(expected_output, the_game_printed_this)
 
     def test_print_death_message_crash_planet_exists(self):
-        path = pathlib.Path('./text_files/crash_planet.txt')
+        path = pathlib.Path('../text_files/crash_planet.txt')
         self.assertTrue(path.is_file())
 
     @patch('builtins.input',
@@ -121,7 +121,7 @@ class Test(TestCase):
         self.assertEqual(expected_output, the_game_printed_this)
 
     def test_print_death_message_crash_rings_exists(self):
-        path = pathlib.Path('./text_files/crash_rings.txt')
+        path = pathlib.Path('../text_files/crash_rings.txt')
         self.assertTrue(path.is_file())
 
     @patch('builtins.input',
@@ -152,7 +152,7 @@ class Test(TestCase):
         self.assertEqual(expected_output, the_game_printed_this)
 
     def test_print_death_message_crash_rings_safe_exists(self):
-        path = pathlib.Path('./text_files/crash_rings_safe.txt')
+        path = pathlib.Path('../text_files/crash_rings_safe.txt')
         self.assertTrue(path.is_file())
 
     @patch('builtins.input',
@@ -184,7 +184,7 @@ class Test(TestCase):
         self.assertEqual(expected_output, the_game_printed_this)
 
     def test_print_death_message_crash_spaceport_exists(self):
-        path = pathlib.Path('./text_files/crash_spaceport.txt')
+        path = pathlib.Path('../text_files/crash_spaceport.txt')
         self.assertTrue(path.is_file())
 
     @patch('builtins.input',
@@ -240,7 +240,7 @@ class Test(TestCase):
         self.assertEqual(expected_output, the_game_printed_this)
 
     def test_print_death_message_crash_sun_exists(self):
-        path = pathlib.Path('./text_files/crash_sun.txt')
+        path = pathlib.Path('../text_files/crash_sun.txt')
         self.assertTrue(path.is_file())
 
     @patch('builtins.input',
