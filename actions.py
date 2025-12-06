@@ -4,7 +4,7 @@ This module does not handle what happens if a player decides to move into a spac
 """
 
 from __init__ import POSSIBLE_ACTIONS_CONSTANT
-from display_map import add_character_to_map
+from game import add_character_to_map
 
 
 # maybe combat in the future??

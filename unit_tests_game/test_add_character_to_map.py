@@ -1,7 +1,7 @@
 import pathlib
 from unittest import TestCase
 
-from display_map import add_character_to_map
+from game import add_character_to_map
 
 
 class Test(TestCase):
