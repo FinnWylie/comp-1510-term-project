@@ -33,7 +33,7 @@ def game():
             if not move_character(character, board):  # will call check for collision
                 break  # move character returns false if the player dies, break exits the game.
             time.sleep(0.5)
-            do_action(get_speed(board, character), character, board)
+            do_action(get_speed(board, character)[1], character, board)
     # direction = update_move_direction()  # could be called by do action?
 
 
