@@ -104,10 +104,18 @@ def check_player_location(character: dict, board: dict) -> tuple:
             return (False, 'empty')
 
 
-# TODO - Complete docstrings
-# TODO - Complete doctests
 # TODO - Complete unittests
 def check_player_on_board(character: dict, board: dict) -> None:
+    """
+    Checks if the player's coordinates are located on the board, if not it kills them.
+
+    :param character: a dictionary of player information containing the key 'location'
+    :param board: a dictionary of board information containing keys that are a tuple of two integers
+    :precondition: the key 'location' in character must have a value that is a tuple
+    :precondition: the tuple at the value of 'location' must contain two integers that are not negative (0 is ok)
+    :precondition: the keys of board must be tuples containing two non-negative integers (0 is ok)
+    :postcondition: if the player is not located on the board they will be killed, otherwise nothing will happen.
+    """
     try:
         board[character['location']]
     except KeyError:
