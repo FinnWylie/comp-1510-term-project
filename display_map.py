@@ -2,18 +2,36 @@ import os
 import time
 
 
-def add_character_to_map(character):
+# TODO - Complete unittests
+def add_character_to_map(character: dict) -> None:
     """
-    first_line_length = 63
-    non_first_line_length = 65
-    line_start_length = 3
-    space_start_length = 3
-    length_per_line = (y * non_first_line_length)
-    length_per_space = ((x + 1) * space_start_length)
-    location = first_line_length + length_per_line + line_start_length + length_per_space
+    This function updates the 'display_map.txt' file to show the player's current location.
 
-    :param character:
-    :return:
+    The player is represented by a triangle that changes based on the direction they are facing.
+    If the player enters underspace, the map will change to display that as well.
+
+    The location of the player icon is calculated using the formula:  3(x+1) + 65y + 66
+    x is the player's x coordinate
+    It is multiplied by the number of characters per map square (1 is added to prevent multiplying a 0).
+    Y is the player's y coordinate
+    It is multiplied by the number of characters per row of the map
+    66 is the number of characters in the first string of the file (63) combined with the number of starting
+    characters in a row (3)
+    first_line_length = 63
+
+    :param character: A dictionary containing the keys 'direction', 'overworld' and 'location'
+    :precondition: the value of 'direction' in character must be of the following: 'north', 'south', 'east', 'west'
+    :precondition: the value of 'overworld' in character must be either True or False
+    :precondition: the value of 'location' in character must be a tuple containing two integers between 0 and 19
+                   inclusive
+    :precondition: './maps/display_map.txt' must exist
+    :postcondition: an icon representing the player will be added to 'display_map.txt' in the correct location
+
+    >>> add_character_to_map({'direction': 'north', 'location': (0, 0), 'overworld': True})
+
+    >>> add_character_to_map({'direction': 'north', 'location': (0, 0), 'overworld': False})
+
+    >>> add_character_to_map({'direction': 'east', 'location': (0, 0), 'overworld': False})
     """
     if character['direction'] == 'north':
         ship_icon = 'ᐃ'
