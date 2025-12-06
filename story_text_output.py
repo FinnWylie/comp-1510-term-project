@@ -23,7 +23,6 @@ def print_basic_tutorial():
     print("-" * 100, "\n")
 
 
-# TODO - Complete unittests
 def print_intro_text():
     """
     Prints out a skippable intro text one line at a time on player input.
@@ -44,8 +43,6 @@ def print_intro_text():
     print("-" * 100, "\n")
 
 
-# TODO - Complete docstrings
-# TODO - Complete unittests
 def print_death_message(crash_information):
     """
     Prints out a death message one line at a time on player input. Then returns True/False.
@@ -55,6 +52,8 @@ def print_death_message(crash_information):
 
     :param crash_information: Tuple in the format (True/False, '<location>')
     :precondition: 'text_files/crash_{crash_information[1]}.txt' must exist
+    :precondition: crash_information[1] must be one of the following strings: 'adrift', 'planet', 'rings', 'rings_safe',
+                   'spaceport', 'sun'
     :postcondition: The text file will be printed to the screen if the player chose not to skip it
     :return: True/False if the player died in the message
     """
@@ -63,10 +62,10 @@ def print_death_message(crash_information):
         for line in message_lines_list:
             print(line, end="")
             input().endswith("")
+    print("-" * 100, "\n")
     if crash_information[1] == 'rings_safe':
         return False
     else:
-        print("-" * 100, "\n")
         with open('text_files/game_over_ascii_art.txt') as game_over_text:
             print(game_over_text.read())
         return True
