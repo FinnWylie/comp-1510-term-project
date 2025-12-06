@@ -92,7 +92,6 @@ def get_speed(board: dict, character: dict) -> tuple:
     return (None, None)  # This code can never be reached. This is to appease pycharm warnings.
 
 
-# TODO - Complete unittests
 def validate_speed(character: dict, desired_speed: int) -> tuple:
     """
     Validates that desired_speed is an allowed speed for the player.
@@ -135,7 +134,6 @@ def validate_speed(character: dict, desired_speed: int) -> tuple:
         return (False, 0)
 
 
-# TODO - Complete unittests
 def get_desired_action(board: dict, character: dict) -> tuple:
     """
     Asks the player for input of a desired action.
@@ -177,7 +175,6 @@ def get_desired_action(board: dict, character: dict) -> tuple:
     return (None, None)  # This code can never be reached. This is to appease pycharm warnings.
 
 
-# TODO - Complete unittests
 def validate_action(board: dict, character: dict, desired_action: str) -> tuple:
     """
     Validates that desired_action is an allowed action for the player.
