@@ -7,7 +7,6 @@ from __init__ import POSSIBLE_ACTIONS_CONSTANT
 from display_map import add_character_to_map
 
 
-# TODO - Complete unittests
 # maybe combat in the future??
 def action_help(board: dict, character: dict, action_type: str):
     """
@@ -31,24 +30,24 @@ def action_help(board: dict, character: dict, action_type: str):
     :postcondition: Player will be informed of their possible actions to take.
     """
     if action_type == 'general':
-        if 'empty' in board[(character['location'])]:
-            print(f'You are in space. '
-                  f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_empty']}.\n'
-                  f'To enter Underspace: ensure your speed is 0, then take the \'dive\' action.\n'
+        if character['overworld'] is False:
+            print(f'You are in Underspace. '
+                  f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_underspace']}.\n'
                   f'To change your direction: ensure your speed is 0, then enter a new direction.\n'
-                  f'To change your speed: enter \'speed\' and when prompted enter your desired speed as an integer.')
+                  f'To change your speed: enter \'speed\' and when prompted enter your desired speed as an integer.\n'
+                  f'To return to the overworld": ensure your speed is 0, then take the \'surface\' action.\n'
+                  f'Please take care to ensure you do not surface in the same location as another object.')
         elif 'spaceport' in board[(character['location'])]:
             print(f'You are at a Spaceport. '
                   f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_spaceport']}.\n'
                   f'To enter the spaceport menu: ensure your speed is 0, then enter \'dock\'.\n'
                   f'To return to space: enter a direction, then increase your speed.')
-        elif character['overworld'] is False:
-            print(f'You are in Underspace. '
-                  f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_underspace']}.\n'
+        else:  # if 'empty' in board[(character['location'])]:
+            print(f'You are in space. '
+                  f'Your possible actions are the following: {POSSIBLE_ACTIONS_CONSTANT['actions_empty']}.\n'
+                  f'To enter Underspace: ensure your speed is 0, then take the \'dive\' action.\n'
                   f'To change your direction: ensure your speed is 0, then enter a new direction.\n'
-                  f'To change your speed: enter \'speed\' and when prompted enter your desired speed as an integer.'
-                  f'To return to the overworld": ensure your speed is 0, then take the \'surface\' action. '
-                  f'Please take care to ensure you do not surface in the same location as another object.')
+                  f'To change your speed: enter \'speed\' and when prompted enter your desired speed as an integer.')
     elif action_type == 'speed':
         print(f'Your current speed is {character['speed']}. '
               f'The speeds you are able to go are: {POSSIBLE_ACTIONS_CONSTANT[
@@ -56,8 +55,7 @@ def action_help(board: dict, character: dict, action_type: str):
               f'To change direction, enter or exit underspace, dock at a spaceport your speed must be 0.\n'
               f'If you wish to return to the general action input, enter the speed \'0\'.')
     else:
-        print("main else block of action help hit somehow...")  # TODO - Does this block need to stay???
-        pass
+        print("In order, enter one after each prompt: 'speed', '1', '0'. Then try 'help' again.")
 
 
 # TODO - Complete unittests
