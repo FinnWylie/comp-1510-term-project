@@ -58,7 +58,6 @@ def action_help(board: dict, character: dict, action_type: str):
         print("In order, enter one after each prompt: 'speed', '1', '0'. Then try 'help' again.")
 
 
-# TODO - Complete unittests
 def get_speed(board: dict, character: dict) -> tuple:
     """
     Gets input from the player of their desired speed.
