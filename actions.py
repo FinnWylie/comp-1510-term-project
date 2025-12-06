@@ -4,6 +4,7 @@ This module does not handle what happens if a player decides to move into a spac
 """
 
 from __init__ import POSSIBLE_ACTIONS_CONSTANT
+from display_map import add_character_to_map
 
 
 # TODO - Complete unittests
@@ -243,6 +244,7 @@ def do_action(next_action: 'tuple', character: dict, board: dict) -> None:
             character['speed'] = next_action[1]
         else:
             action_help(board, character, action_type='general')
+    add_character_to_map(character)
 
 
 # TODO - Complete docstrings

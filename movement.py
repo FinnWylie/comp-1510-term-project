@@ -2,7 +2,9 @@
 Handles the movement functions from game.py
 """
 import random
+import time
 
+from display_map import add_character_to_map
 from story_text_output import print_death_message
 
 
@@ -26,6 +28,8 @@ def move_character(character, board):
             character["location"] = (current_location[0] + 1, current_location[1])
         else:  # move character 1 space west
             character["location"] = (current_location[0] - 1, current_location[1])
+        add_character_to_map(character)
+        time.sleep(1.9)  # to slow down the movement
         check_for_crash = check_player_location(character, board)
         if not check_for_crash[0]:  # if false (player lived)
             continue
