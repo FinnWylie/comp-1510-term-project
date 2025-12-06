@@ -1,2 +1,21 @@
-Text about dying from leaving the planetary system.
-maybe ran out of food/fuel idk.
+It's always dark in space, but it feels like it is even darker when you are this far from the sun. In practice, it
+doesn't change much about your experience this far away from the inner planets. That thought doesn't help to ease the
+slight uncomfortability you have being this far from other spacecraft. Especially knowing that your "new" ship is
+fairly old and unreliable.
+
+A few days into your journey, after checking the autonav system you realise that in fact hasn't been working for a
+while now. No error lights or alarms were triggerd either, that's not good. You begin to wonder if there are issues
+with other systems in your ship that you haven't noticed yet. Several hours of comparing the measurements
+displayed on instruments to the real thing, you notice the fuel gauge is off. It wouldn't be a huge deal usually, but
+the autonav system had set your speed so high that slowing down took a lot of fuel, a lot more fuel than you should
+have used it seems.
+
+You decide to fly in the overworld, straight towards a main trade route. The plan was relatively simple, send yourself
+in the right direction, cut your engines, then let inertia do the work. There was enough food and water on the ship to
+last you a few weeks, so that wasn't a problem. The main worry was pirates. A smallish ship travelling alone in the
+overworld is practically begging for pirates to raid it. Maybe if you get attacked they'll let you live, and you can
+eventually find your way back tp tje inner system. You realize there is a glaring issue with that idea, you had worked
+as an Empire pilot. Even if that isn't your current job, they won't care and will just kill you anyway.
+
+In the end, all of your worst assumptions came true. It seems like they pirates agreed with your assessment of your
+ship being the ideal target. They also agreed with not letting you live.
