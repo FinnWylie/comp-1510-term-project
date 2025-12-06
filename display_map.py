@@ -2,7 +2,6 @@ import os
 import time
 
 
-# TODO - Complete unittests
 def add_character_to_map(character: dict) -> None:
     """
     This function updates the 'display_map.txt' file to show the player's current location.
