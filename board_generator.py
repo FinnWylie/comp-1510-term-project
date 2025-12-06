@@ -1,4 +1,6 @@
-# TODO - Ensure doctests and unittests are valid
+# TODO - Complete docstrings
+# TODO - Complete doctests
+# TODO - Complete unittests
 def board_generator():
     """
     Takes a basic ascii drawing in string form and creates a dictionary out of it.

@@ -38,13 +38,6 @@ def game():
     # direction = update_move_direction()  # could be called by do action?
 
 
-# TODO - check if this function needs doctests or unit tests
-# maybe remove this function?
-def kill_player(location):
-    with open(f'story_text/crash_{location}.txt') as death_message:
-        print(death_message.read())
-
-
 # # TODO - check if this function needs doctests or unit tests
 # def make_board():
 #     return {(0, 0): 'empty', (1, 0): 'empty', (2, 0): 'empty', (3, 0): 'spaceport', (4, 0): 'empty', (5, 0): 'empty',
@@ -122,6 +115,11 @@ def kill_player(location):
 
 
 # TODO - check if this function needs doctests or unit tests
+
+
+# TODO - Complete docstrings
+# TODO - Complete doctests
+# TODO - Complete unittests
 def get_new_ship_name():
     """
     Returns an input string from the user as a spacecraft name.
@@ -142,6 +140,9 @@ def get_new_ship_name():
     return None
 
 
+# TODO - Complete docstrings
+# TODO - Complete doctests
+# TODO - Complete unittests
 # TODO - check if this function needs doctests or unit tests
 # TODO - Ask about issue of doctest not working without going over line length limit
 def make_character(ship_name):

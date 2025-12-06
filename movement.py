@@ -8,16 +8,10 @@ from display_map import add_character_to_map
 from story_text_output import print_death_message
 
 
-# TODO - check if this function needs doctests or unit tests
+# TODO - Complete docstrings
+# TODO - Complete doctests
+# TODO - Complete unittests
 def move_character(character, board):
-    """
-
-    :param character:
-    :param board:
-    :precondition:
-    :postcondition:
-    :return:
-    """
     for each_space_moved in range(1, character['speed'] + 1):
         current_location = character['location']
         if character['direction'] == 'north':
@@ -41,7 +35,9 @@ def move_character(character, board):
     return True
 
 
-# TODO - check if this function needs doctests or unit tests
+# TODO - Complete docstrings
+# TODO - Complete doctests
+# TODO - Complete unittests
 def check_player_location(character, board):
     if not character['overworld']:
         return (False, 'space')
@@ -63,6 +59,9 @@ def check_player_location(character, board):
             return (False, 'space')
 
 
+# TODO - Complete docstrings
+# TODO - Complete doctests
+# TODO - Complete unittests
 def check_player_on_board(character: dict, board: dict) -> None:
     try:
         board[character['location']]
@@ -77,8 +76,8 @@ board = {(0, 0): 'empty', (1, 0): 'empty', (2, 0): 'empty', (0, 1): 'planet', (1
 
 def main():
     # move_character(character, board)
-    check_player_on_board(character, board)
-    # pass
+    # check_player_on_board(character, board)
+    pass
 
 
 if __name__ == '__main__':

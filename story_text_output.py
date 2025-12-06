@@ -45,6 +45,9 @@ def print_into_text():
     print("-" * 100, "\n")
 
 
+# TODO - Complete docstrings
+# TODO - Complete doctests
+# TODO - Complete unittests
 # TODO - check if this function needs doctests or unit tests
 def print_death_message(crash_information):
     """

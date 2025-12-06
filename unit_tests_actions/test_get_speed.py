@@ -27,6 +27,8 @@ class Test(TestCase):
         b = "hiiiii"
         self.assertEqual(a, b)
 
+    # TODO - fix this mess...
+
     @patch('builtins.input', side_effect=[1, 10, 5])
     @patch('random.randint', return_value=4)
     @patch('sys.stdout', new_callable=io.StringIO)
