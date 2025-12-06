@@ -53,7 +53,7 @@ def print_death_message(crash_information):
     The death message is dependent on the location that the player died at.
     If crash_information[1] is 'rings_safe', False is returned.
 
-    :param crash_information: Location of player death
+    :param crash_information: Tuple in the format (True/False, '<location>')
     :precondition: 'text_files/crash_{crash_information[1]}.txt' must exist
     :postcondition: The text file will be printed to the screen if the player chose not to skip it
     :return: True/False if the player died in the message

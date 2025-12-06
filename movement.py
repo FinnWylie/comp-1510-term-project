@@ -43,6 +43,8 @@ def move_character(character, board):
 
 # TODO - check if this function needs doctests or unit tests
 def check_player_location(character, board):
+    if not character['overworld']:
+        return (False, 'space')
     if character['speed'] == 1 and board[tuple(character['location'])] == 'spaceport':
         return (False, 'spaceport')
     elif character['speed'] == 1 and board[tuple(character['location'])] == 'rings':
@@ -61,14 +63,22 @@ def check_player_location(character, board):
             return (False, 'space')
 
 
-# character = {'ship_level': 1, 'location': [2, 0], 'speed': 1, 'direction': 'south', 'overworld': True}
-# board = {(0, 0): 'empty', (1, 0): 'empty', (2, 0): 'empty', (0, 1): 'planet', (1, 1): 'spaceport', (2, 1): 'rings',
-#          (0, 2): 'sun', (1, 2): 'empty', (2, 2): 'empty'}
+def check_player_on_board(character: dict, board: dict) -> None:
+    try:
+        board[character['location']]
+    except KeyError:
+        print_death_message((True, 'adrift'))
+
+
+character = {'ship_level': 1, 'location': (2, 0), 'speed': 1, 'direction': 'south', 'overworld': True}
+board = {(0, 0): 'empty', (1, 0): 'empty', (2, 0): 'empty', (0, 1): 'planet', (1, 1): 'spaceport', (2, 1): 'rings',
+         (0, 2): 'sun', (1, 2): 'empty', (2, 2): 'empty'}
 
 
 def main():
     # move_character(character, board)
-    pass
+    check_player_on_board(character, board)
+    # pass
 
 
 if __name__ == '__main__':
