@@ -1,4 +1,5 @@
 import io
+import pathlib
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -35,3 +36,7 @@ class Test(TestCase):
             'Tutorial skipped.\n\n-----------------------------------------------------'
             '----------------------------------------------- \n\n')
         self.assertEqual(expected_output, the_game_printed_this)
+
+    def test_print_basic_tutorial_file_exists(self):
+        path = pathlib.Path('../text_files/basic_tutorial.txt')
+        self.assertTrue(path.is_file())
