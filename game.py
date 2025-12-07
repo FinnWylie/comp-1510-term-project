@@ -36,23 +36,19 @@ def game():
     # direction = update_move_direction()  # could be called by do action?
 
 
-# TODO - Complete docstrings
-# TODO - Complete doctests
-# TODO - Complete unittests
-# TODO - check if this function needs doctests or unit tests
-# TODO - Ask about issue of doctest not working without going over line length limit
 def make_character():
     """
     Returns a dictionary with key-value pairs of all the player information needed over the game.
 
     Data contained is: player level (as an int), player location (as a tuple), ship hit points (as an int),
-    current speed (as an int), current direction (as a string), current dimension (as overworld = True/False),
-    ship name (as a string).
+    current speed (as an int), current direction (as a string), current dimension (as overworld = True/False).
 
     :postcondition: returns a dictionary containing important player information with starting values
-    :return: a dictionary of length 7
+    :return: a dictionary of important player information
+    >>> make_character()
+    {'ship_level': 1, 'location': (14, 18), 'speed': 0, 'direction': 'north', 'overworld': True, 'trips_completed': 0}
     """
-    return {'ship_level': 4, 'location': (14, 18), 'speed': 0, 'direction': 'north', 'overworld': True,
+    return {'ship_level': 1, 'location': (14, 18), 'speed': 0, 'direction': 'north', 'overworld': True,
             'trips_completed': 0}
 
 
