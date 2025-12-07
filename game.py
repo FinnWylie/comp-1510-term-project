@@ -18,8 +18,7 @@ from actions import get_desired_action, do_action, get_speed
 def game():
     board = board_generator()
     character = make_character('a')
-    ship_name = get_new_ship_name()
-    character = make_character(ship_name)
+    character = make_character()
     print_basic_tutorial()
     print_intro_text()
     final_boss = False
@@ -41,32 +40,9 @@ def game():
 # TODO - Complete docstrings
 # TODO - Complete doctests
 # TODO - Complete unittests
-def get_new_ship_name():
-    """
-    Returns an input string from the user as a spacecraft name.
-
-    After asking for input, the function confirms with the player that they still want to name their spacecraft the
-    name they inputted.
-
-    :postcondition: Returns a string of exactly what the user inputs after confirmation
-    :return: An unformatted string
-    """
-    unconfirmed_name = True
-    while unconfirmed_name:
-        spacecraft_name = input("Choose a name for your spacecraft: ")
-        if input(f'Enter \'yes\' to name your spacecraft \'{spacecraft_name}\'\n').lower().strip() == "yes":
-            return spacecraft_name
-        else:
-            continue
-    return None
-
-
-# TODO - Complete docstrings
-# TODO - Complete doctests
-# TODO - Complete unittests
 # TODO - check if this function needs doctests or unit tests
 # TODO - Ask about issue of doctest not working without going over line length limit
-def make_character(ship_name):
+def make_character():
     """
     Returns a dictionary with key-value pairs of all the player information needed over the game.
 
@@ -74,14 +50,11 @@ def make_character(ship_name):
     current speed (as an int), current direction (as a string), current dimension (as overworld = True/False),
     ship name (as a string).
 
-    :param ship_name: A string that is the name of the player's spacecraft
-    :precondition: ship_name must be a string
-    :precondition: ship_name must contain at least 1 character
     :postcondition: returns a dictionary containing important player information with starting values
     :return: a dictionary of length 7
     """
     return {'ship_level': 4, 'location': (14, 18), 'speed': 0, 'direction': 'north', 'overworld': True,
-            'ship_name': ship_name, 'trips_completed': 0}
+            'trips_completed': 0}
 
 
 def main():
