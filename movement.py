@@ -5,6 +5,7 @@ import random
 import time
 
 from add_character_to_map import add_character_to_map
+from combat import encounter_enemy
 from story_text_output import print_death_message
 
 
@@ -40,8 +41,8 @@ def move_character(character: dict, board: dict) -> bool:
             character['location'] = (character['location'][0] - 1, character['location'][1])
         add_character_to_map(character)
         time.sleep(1.9)  # to slow down the movement
-        check_for_crash = check_player_location(character, board)
-        if not check_for_crash[0]:  # if false (player lived)
+        check_for_crash = check_player_location(character, board)  # if check for crash false (player lived)
+        if not check_for_crash[0] and encounter_enemy(character, board):  # encounter_enemy returns true if survived
             continue
         else:
             return False if print_death_message(check_for_crash) else True  # True if player lived the rings 50/50
@@ -101,7 +102,7 @@ def check_player_location(character: dict, board: dict) -> tuple:
         elif board[tuple(character['location'])] == 'rings':
             return (True, 'rings')
         else:  # board empty
-            return (False, 'empty')
+            return (False, 'pirate')
 
 
 def check_player_on_board(character: dict, board: dict) -> None:

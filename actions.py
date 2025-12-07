@@ -217,7 +217,8 @@ def validate_action(board: dict, character: dict, desired_action: str) -> tuple:
             return (True, desired_action)
         elif 'spaceport' in board[(character['location'
                                              ''])] and desired_action in POSSIBLE_ACTIONS_CONSTANT[(f''
-                                                                                                    f'actions_spaceport')]:
+                                                                                                    f'actions_spaceport'
+                                                                                                    f'')]:
             return (True, desired_action)
         else:
             return (False, desired_action)
@@ -252,7 +253,7 @@ def do_action(next_action: str, character: dict, board: dict) -> None:
             character['overworld'] = not character['overworld']
         elif next_action == 'dock':
             enter_spaceport(board, character)
-        elif next_action in ('0', '1', '2', '3', '4', '5'):
+        elif next_action in (0, 1, 2, 3, 4, 5):
             character['speed'] = int(next_action)
         else:
             action_help(board, character, action_type='general')

@@ -17,7 +17,6 @@ from actions import get_desired_action, do_action, get_speed
 # maybe I make a tutorial mission outside the main gameplay loop, could have it as a game mode, same with infinite ver
 def game():
     board = board_generator()
-    character = make_character('a')
     character = make_character()
     print_basic_tutorial()
     print_intro_text()
