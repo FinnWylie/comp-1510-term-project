@@ -40,8 +40,6 @@ FinnWylie
 
 ## Required information:
 
-# Code Review Checklist
-
 | Requirement                                              | Location                                                                                              |
 |----------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
 | **List and/or dictionary comprehensions used correctly** | `story_text_output.py` line 20: `tutorial_lines_list = [_ for _ in tutorial_text.read().split("\n")]` |
@@ -122,6 +120,7 @@ Map icons:
 - :: Planetary rings
 
 Take these packages and head north of here to the small planet by the sun, Vesta.
+When you arrive at the spaceport ensure you are moving as slow as you can (speed 1).
 GLHF! (I am so sorry that you had to read this wall of text)
 
 ## Spoilers
