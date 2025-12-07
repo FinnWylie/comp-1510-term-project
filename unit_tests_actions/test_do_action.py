@@ -1,4 +1,5 @@
 from unittest import TestCase
+from unittest.mock import patch
 
 from actions import do_action
 
@@ -110,4 +111,18 @@ class Test(TestCase):
         do_action(next_action, character, board)
         expected_speed = 5
         actual = character['speed']
+        self.assertEqual(expected_speed, actual)
+
+    @patch('builtins.input',
+           side_effect=['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+                        '', '', '', '', '', '', '', '', '', '', ])
+    @patch('random.randint', return_value=0)
+    def test_do_action_dock(self, _, __):
+        next_action = 'dock'
+        character = {'direction': 'north', 'ship_level': 2, 'location': (18, 17), 'speed': 0, 'overworld': False,
+                     'trips_completed': 3}
+        board = {(0, 0): 'empty_pirate', (1, 0): 'empty_pirate', (0, 1): 'planet', (1, 1): 'spaceport'}
+        do_action(next_action, character, board)
+        expected_speed = 4
+        actual = character['trips_completed']
         self.assertEqual(expected_speed, actual)

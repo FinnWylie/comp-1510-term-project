@@ -225,9 +225,6 @@ def validate_action(board: dict, character: dict, desired_action: str) -> tuple:
             return (False, desired_action)
 
 
-# TODO - Update docstrings with spaceport logic
-# TODO - Update doctests with spaceport logic
-# TODO - Update unittests with spaceport logic
 def do_action(next_action: str, character: dict, board: dict) -> None:
     """
     This function modifies the character dictionary in accordance to next_action.
