@@ -5,6 +5,7 @@ This module does not handle what happens if a player decides to move into a spac
 
 from __init__ import POSSIBLE_ACTIONS_CONSTANT
 from add_character_to_map import add_character_to_map
+from spaceport import check_quest_complete, level_up
 
 
 # maybe combat in the future??
@@ -252,21 +253,13 @@ def do_action(next_action: str, character: dict, board: dict) -> None:
         elif next_action in ('dive', 'surface'):
             character['overworld'] = not character['overworld']
         elif next_action == 'dock':
-            enter_spaceport(board, character)
+            check_quest_complete(character)
+            level_up(character)
         elif next_action in (0, 1, 2, 3, 4, 5):
             character['speed'] = int(next_action)
         else:
             action_help(board, character, action_type='general')
     add_character_to_map(character)
-
-
-# TODO - Complete docstrings
-# TODO - Complete doctests
-# TODO - Complete unittests
-def enter_spaceport(board: dict, character: dict) -> None:
-    # depending on trips completed, assign different end location. (to an end location key in player dict)
-    # if at end location, complete trip and level player up.
-    pass
 
 
 # outer_test_character = {'ship_level': 1, 'location': (0, 0), 'speed': 0, 'overworld': True}
