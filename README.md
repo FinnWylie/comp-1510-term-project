@@ -51,6 +51,24 @@ FinnWylie
 | **Random module used correctly**                         | `combat.py` line 2: `import random` used in line 58: `random.randint(1, 2)`                           |
 | **All output nicely formatted**                          | `story_text_output.py` line 49: `print("-" * 100, "\n")` creates separator lines                      |
 
+## Info about places
+
+\(left to right, top to bottom)
+
+- Calypso Station - (3, 0) - Huge colonial ship transformed into an outpost, visually striking, large military presence.
+- Pallas - (17, 1) - Deep into outlaw territory, said to be the main hub of activity and only place pirates work
+  together.
+- Iris - (9, 4) - Small hot jupiter, not habitable, on the edge of neutral territory.
+- Notus - (2, 8) - Earth-sized terrestrial planet, no atmosphere to speak of, but has a habitable moon.
+    - Maia (Moon) - (0, 7) - Large moon, a lot of tiny flora, low oxygen atmosphere, large research base is the main
+      city.
+- Vesta - (12, 13) - Tiny terrestrial planet close to the sun with a subterranean city, has an active surface lava flow.
+- Sors - (2, 16) - Gorgeous ocean planet with rings, huge economy stemming from the vast seaweed exports.
+- Molae - (16, 17) - Super-earth, prime location for farming, people live in the main city or in the middle of nowhere.
+    - Theia (Moon) - (14, 18) - Small moon with domed & underground cities, hub for mercenaries and traders.
+
+![art.png](maps/art.png)
+
 ## The Tutorial Text:
 
 Whenever you encounter text like this, it will print line by line. To go to the next line press return.
