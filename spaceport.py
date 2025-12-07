@@ -17,7 +17,8 @@ def create_quest_goals():
     True
     """
     return {'quest_1': ((12, 13), None), 'quest_2': ((0, 7), None), 'quest_3': ((2, 16), (2, 17), (3, 17)),
-            'quest_4': ((17, 17), (18, 17)), 'quest_5': ((3, 0), None), 'quest_6': ((18, 1), None)}
+            'quest_4': ((17, 17), (18, 17)), 'quest_5': ((3, 0), None), 'quest_6': ((18, 1), None),
+            'quest_7': ((12, 13), (0, 7), (2, 16), (2, 17), (3, 17), (17, 17), (18, 17), (3, 0), (18, 1))}
 
 
 # TODO - Complete unittests
@@ -48,6 +49,7 @@ def complete_quest(character):
         for line in message_lines_list:
             print(line, end="")
             input().endswith("")
+        print("-" * 100, "\n")
     if character['trips_completed'] == 6:
         print('██╗   ██╗ ██████╗ ██╗   ██╗    ██╗    ██╗ ██████╗ ███╗   ██╗    ██╗\n'
               '╚██╗ ██╔╝██╔═══██╗██║   ██║    ██║    ██║██╔═══██╗████╗  ██║    ██║\n'
@@ -61,7 +63,6 @@ def complete_quest(character):
         character['trips_completed'] += 1
 
 
-# TODO - Complete unittests
 def redirect_player(character):
     """
     Informs the player that they are at the wrong quest end location, and provides a hint to the real end.
@@ -77,9 +78,12 @@ def redirect_player(character):
     """
     random_coordinate = random.randint(0, 1)
     destination_coordinate = create_quest_goals()[f'quest_{character['trips_completed'] + 1}'][0][random_coordinate]
-    input('"That cargo isn\'t for us, but I\'ll take a look at it to help you figure out where it\'s supposed to go."')
-    input(f'"It\'s hard to read, but it looks like one of the coordinates might be a \'{destination_coordinate}\'."')
-    input('"Safe travels."')
+    print('"That cargo isn\'t for us, but I\'ll take a look at it to help you figure out where it\'s supposed to go."')
+    input()  # used to advance the text on enter press, while being unit testable
+    print(f'"It\'s hard to read, but it looks like one of the coordinates might be a \'{destination_coordinate}\'."')
+    input()
+    print('"Safe travels."')
+    input()
 
 
 # TODO - Complete unittests
@@ -140,7 +144,7 @@ outer_test_board = {(0, 0): 'empty', (1, 0): 'empty', (0, 1): 'planet', (1, 1): 
 
 
 def main():
-    check_quest_complete(outer_test_character)
+    complete_quest(outer_test_character)
 
 
 if __name__ == '__main__':
