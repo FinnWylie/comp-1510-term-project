@@ -1,0 +1,143 @@
+"""
+Manages all the combat related functions.
+"""
+import random
+import time
+
+
+def timer(function_to_be_timed):
+    """
+    Decorate a function to find the runtime of the decorated function.
+
+    :param function_to_be_timed: a function
+    :precondition: function_to_be_timed is a function
+    :postcondition: create a timer wrapper for function_to_be_timed
+    :postcondition: True will be returned if function_to_be_timed is True and the timer ran for less than 2.3 seconds
+    :return: a wrapper to calculate the runtime of the decorated function
+    """
+
+    def wrapper(*args, **kwargs):
+        start_time = time.perf_counter()
+        value = function_to_be_timed(*args, **kwargs)
+        end_time = time.perf_counter()
+        return True if value and float(f'{(end_time - start_time):.2f}') < 2.5 else False
+
+    return wrapper
+
+
+# TODO - Complete unittests
+def encounter_enemy(character: dict, board: dict) -> bool:
+    """
+    Will enter combat if the player is on a hostile space and the random chance is hit.
+
+    50% chance for combat if the player is located on 'empty_pirate'.
+    25% chance for combat if the player is located on 'empty_neutral'.
+    0% for any other space or if the player is in underspace.
+
+
+    :param character: a dictionary of player information with the keys 'overworld', 'location'
+    :param board: a dictionary of board information containing coordinates as keys and location types as values
+    :precondition: character is a dictionary
+    :precondition: character contains the key 'overworld'
+    :precondition: character contains the key 'speed'
+    :precondition: character contains the key 'location' with a value of a tuple containing two integers
+    :precondition: board contains tuples as keys containing two integers
+    :precondition: board contains at least one string of one of the following as a value: 'empty_pirate',
+                   'empty_neutral', 'empty_empire'
+    :postcondition: True will be returned if combat is noty entered
+    :postcondition: True will be returned if 'do_combat' returns True
+    :postcondition: False will be returned if 'do_combat' returns False
+    :return: True if combat is won or not entered or False if it is Lost
+    """
+    if not character['overworld']:
+        return True
+    elif board[character['location']] == 'empty_pirate':
+        return True if random.randint(1, 2) != 1 else do_combat(character['ship_level'] * 2)
+    elif board[character['location']] == 'empty_neutral':
+        return True if random.randint(1, 4) != 1 else do_combat(character['ship_level'])
+    elif board[character['location']] == 'empty_empire':
+        return True
+    else:
+        return True
+
+
+# TODO - Complete unittests
+def do_combat(difficulty: int) -> bool:
+    """
+    Calls combat_minigame a number of times based on the parameter 'difficulty'.
+
+    Before the loop of combat_minigame calls it will print a short informational piece to help the player.
+
+    :param difficulty: integer representing the maximum number of times combat_minigame will be run
+    :precondition: difficulty must be an integer
+    :precondition: difficulty must be one or greater
+    :postcondition: True if every combat was passed successfully
+    :postcondition: False if any combat was not passed
+    :return: True or False
+    """
+    input("A group of pirate ships appear around you, clearly targeting you. You know you will have to have a quick "
+          "trigger\nfinger to survive.\nWhen you were in the military there was a saying that was drilled into your "
+          "head:\n\n\"Box-like with bullets, blast 'em with your big 'guns'.\n"
+          "Lanky and rounded launching rays, light 'em up with your 'laser'.\"\n\nPress return to begin combat.")
+    counter = 0
+    while counter < difficulty:
+        combat_results = combat_minigame_helper()
+        if combat_results:
+            counter += 1 if random.randint(1, 2) != 1 else 2
+        else:
+            return False
+    return True
+
+
+# TODO - Complete unittests
+def combat_minigame() -> bool:
+    """
+    Randomly chooses a ship for the player to 'fight', if the weapon type is correct they win, else loose.
+
+    Possible ships are: 'guns_1', 'guns_2', 'laser_1', 'laser_2'
+    There is an equal chance to encounter each ship.
+
+    :precondition: /spaceship_ascii_art/guns_1.txt exists
+    :precondition: /spaceship_ascii_art/guns_2.txt exists
+    :precondition: /spaceship_ascii_art/laser_1.txt exists
+    :precondition: /spaceship_ascii_art/laser_2.txt exists
+    :postcondition: a tuple of True and '0' will be returned if the player got the name correct
+    :postcondition: a tuple of False and '0' will be returned if the player got the name wrong
+    :return: (True, '0') or (False, '0')
+    """
+    ships_tuple = ('guns_1.txt', 'guns_2.txt', 'laser_1.txt', 'laser_2.txt')
+    enemy_ship = ships_tuple[random.randint(0, 3)]
+    with open(f'./spaceship_ascii_art/{enemy_ship}', 'r') as ship_art:
+        print(ship_art.read())
+    if input().lower() == enemy_ship[:enemy_ship.find('_')]:
+        return True
+    else:
+        return False
+
+
+@timer
+def combat_minigame_helper():
+    """
+    Helper function to allow unit tests to test only the result of combat_minigame
+
+    This is to allow the function to be timed, while being unit testable.
+
+    :postcondition: combat_minigame will be called
+    :postcondition: whatever is returned by combat_minigame will be returned
+    :return: the value combat_minigame returns
+    """
+    return combat_minigame()
+
+
+character_test = {'ship_level': 4, 'location': (0, 0), 'overworld': True}
+board_test = {(0, 0): 'empty_pirate', (1, 0): 'empty_neutral', (2, 0): 'empty_empire'}
+
+
+def main():
+    # encounter_enemy(character_test, board_test)
+    encounter_enemy(character_test, board_test)
+    # pass
+
+
+if __name__ == '__main__':
+    main()
