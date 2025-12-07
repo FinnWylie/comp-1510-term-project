@@ -5,5 +5,32 @@ If you don't want to skip it, then make sure to only press return and nothing el
 Some text will have paragraph breaks in it like this next line. Just press return twice.
 
 You get it.
+
+Combat:
+Enemies/pirates will come at you quickly. You will only have a short amount of time to choose the
+weapon attack them with.
+
+If a boxy ship comes at you, and they're shooting a bunch of bullets, that means that they are probably pretty
+heavily armored, so your laser won't do much.
+It's best to use your guns against them by typing: 'guns' (without the quotation marks)
+
+There are some ships that are longer, and more rounded. These are ones with shields.
+Your bullets will never be able to pierce them, but your laser will be very effective.
+Use your laser by typing: 'laser' (without the quotation marks)
+
+In both situations, you won't have much time to respond, around two seconds.
+
+When you are in Empire space, you won't have to worry much about running into pirates.
+However, if you decide to wander towards the north-west side of the system,
+it will increase your chances of running into them.
+
+Important Info:
+There is some stuff that you might want to write down, feel free to do so.
+If you die, that's ok! Remember your ship is underspace capable.
+Type 'help' (without the quotation marks) at anytime to get a list of possible actions.
+Your speed MUST be 0 to take actions that are not speed changes.
+
+TODO - Finish. add map icon explanations and action explanations.
+
 The message will always end with a line of dashes, so you will know when the text is over.
 GLHF!
