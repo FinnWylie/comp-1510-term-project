@@ -129,14 +129,13 @@ def combat_minigame_helper():
     return combat_minigame()
 
 
-character_test = {'ship_level': 4, 'location': (0, 0), 'overworld': True}
-board_test = {(0, 0): 'empty_pirate', (1, 0): 'empty_neutral', (2, 0): 'empty_empire'}
+# character_test = {'ship_level': 4, 'location': (0, 0), 'overworld': True}
+# board_test = {(0, 0): 'empty_pirate', (1, 0): 'empty_neutral', (2, 0): 'empty_empire'}
 
 
 def main():
     # encounter_enemy(character_test, board_test)
-    encounter_enemy(character_test, board_test)
-    # pass
+    pass
 
 
 if __name__ == '__main__':
