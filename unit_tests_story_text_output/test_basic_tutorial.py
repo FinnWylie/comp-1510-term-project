@@ -38,5 +38,5 @@ class Test(TestCase):
         self.assertEqual(expected_output, the_game_printed_this)
 
     def test_print_basic_tutorial_file_exists(self):
-        path = pathlib.Path('../text_files/basic_tutorial.txt')
+        path = pathlib.Path('./text_files/basic_tutorial.txt')
         self.assertTrue(path.is_file())
