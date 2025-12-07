@@ -33,9 +33,9 @@ def print_intro_text():
     if len(input("Press enter to play intro text. "
                  "To skip intro text, input any character and then press enter.\n")) == 0:
         print()
-        with open('text_files/intro.txt') as into_text:
-            into_lines_list = [_ for _ in into_text.read().split("\n")]
-            for line in into_lines_list:
+        with open('text_files/intro.txt') as intro_text:
+            intro_lines_list = [_ for _ in intro_text.read().split("\n")]
+            for line in intro_lines_list:
                 print(line, end="")
                 input().endswith("")
     else:
