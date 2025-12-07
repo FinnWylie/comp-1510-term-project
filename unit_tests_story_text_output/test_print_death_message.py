@@ -250,3 +250,41 @@ class Test(TestCase):
         expected = True
         actual = print_death_message((True, 'sun'))
         self.assertEqual(expected, actual)
+
+    @patch('builtins.input',
+           side_effect=['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+                        '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])
+    @patch('sys.stdout', new_callable=io.StringIO)
+    def test_print_death_message_pirate(self, mock_output, _):
+        print_death_message((True, 'pirate'))
+        the_game_printed_this = mock_output.getvalue()
+        expected_output = ('You\'re good, but not good enough.There is just too many.Their ships aren\'t anything '
+                           'special by any means, but neither is yours.Against this kind of numbers, skill only gets '
+                           'you so far, and it seems like its taken you as far as it can.There were so many of them '
+                           'after you that once your shields went down that was it.In their frenzy they did more '
+                           'damage than the intended incapacitation, destroying your spacecraft.Well at least they '
+                           'won\'t be robbing you. Though that is only because there isn\'t anything left for them to'
+                           ' steal.'
+                           '----------------------------------------------------------'
+                           '------------------------------------------ '
+                           '\n\n'
+                           ' ██████╗  █████╗ ███╗   ███╗███████╗     ██████╗ ██╗   ██╗███████╗██████╗\n'
+                           '██╔════╝ ██╔══██╗████╗ ████║██╔════╝    ██╔═══██╗██║   ██║██╔════╝██╔══██╗\n'
+                           '██║  ███╗███████║██╔████╔██║█████╗      ██║   ██║██║   ██║█████╗  ██████╔╝\n'
+                           '██║   ██║██╔══██║██║╚██╔╝██║██╔══╝      ██║   ██║╚██╗ ██╔╝██╔══╝  ██╔══██╗\n'
+                           '╚██████╔╝██║  ██║██║ ╚═╝ ██║███████╗    ╚██████╔╝ ╚████╔╝ ███████╗██║  ██║\n'
+                           ' ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝     ╚═════╝   ╚═══╝  ╚══════╝╚═╝  ╚═╝\n'
+                           '')
+        self.assertEqual(expected_output, the_game_printed_this)
+
+    def test_print_death_message_crash_pirate_exists(self):
+        path = pathlib.Path('./text_files/crash_pirate.txt')
+        self.assertTrue(path.is_file())
+
+    @patch('builtins.input',
+           side_effect=['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+                        '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''])
+    def test_print_death_message_crash_pirate_return(self, _):
+        expected = True
+        actual = print_death_message((True, 'pirate'))
+        self.assertEqual(expected, actual)
