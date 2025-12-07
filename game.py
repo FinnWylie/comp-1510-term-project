@@ -5,7 +5,8 @@ import time
 
 from add_character_to_map import add_character_to_map
 from board_generator import board_generator
-from story_text_output import print_basic_tutorial, print_intro_text
+from combat import try_boss_encounter
+from story_text_output import print_basic_tutorial, print_intro_text, print_death_message
 from movement import move_character
 from actions import get_desired_action, do_action, get_speed
 
@@ -21,7 +22,8 @@ def game():
     print_basic_tutorial()
     print_intro_text()
     add_character_to_map(character)
-    while character["trips_completed"] < 7:
+    game_over = False
+    while character["trips_completed"] < 7 and not game_over:
         if character['speed'] == 0:
             next_action = get_desired_action(board, character)
             do_action(next_action[1], character, board)  # north, south, east, west, dive, surface, dock, help, speed
@@ -30,6 +32,10 @@ def game():
                 break  # move character returns false if the player dies, break exits the game.
             time.sleep(0.5)
             do_action(get_speed(board, character)[1], character, board)
+        if character["trips_completed"] == 6 or character['ship_level'] >= 3:
+            game_over = try_boss_encounter(character)  # False if not ready for boss or won, True if lost.
+    if game_over:
+        print_death_message('boss')
 
 
 def make_character():
