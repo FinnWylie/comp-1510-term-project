@@ -20,11 +20,8 @@ def game():
     character = make_character()
     print_basic_tutorial()
     print_intro_text()
-    final_boss = False
     add_character_to_map(character)
-    while True:
-        if character["trips_completed"] == 5:
-            final_boss = True
+    while character["trips_completed"] < 7:
         if character['speed'] == 0:
             next_action = get_desired_action(board, character)
             do_action(next_action[1], character, board)  # north, south, east, west, dive, surface, dock, help, speed
@@ -33,7 +30,6 @@ def game():
                 break  # move character returns false if the player dies, break exits the game.
             time.sleep(0.5)
             do_action(get_speed(board, character)[1], character, board)
-    # direction = update_move_direction()  # could be called by do action?
 
 
 def make_character():
@@ -61,5 +57,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
-# timing input window from player for player
