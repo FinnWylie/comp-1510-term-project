@@ -13,7 +13,7 @@ class Test(TestCase):
     def test_combat_boss_print_guns_1(self, mock_output, _, __):
         combat_boss(0)
         actual = mock_output.getvalue()
-        with open('../spaceship_ascii_art/guns_1.txt') as ship_art:
+        with open('./spaceship_ascii_art/guns_1.txt') as ship_art:
             expected = f'{ship_art.read()}\n'
         self.assertEqual(expected, actual)
 
@@ -23,7 +23,7 @@ class Test(TestCase):
     def test_combat_boss_print_guns_2(self, mock_output, _, __):
         combat_boss(1)
         actual = mock_output.getvalue()
-        with open('../spaceship_ascii_art/guns_2.txt') as ship_art:
+        with open('./spaceship_ascii_art/guns_2.txt') as ship_art:
             expected = f'{ship_art.read()}\n'
         self.assertEqual(expected, actual)
 
@@ -33,7 +33,7 @@ class Test(TestCase):
     def test_combat_boss_print_laser_1(self, mock_output, _, __):
         combat_boss(2)
         actual = mock_output.getvalue()
-        with open('../spaceship_ascii_art/laser_1.txt') as ship_art:
+        with open('./spaceship_ascii_art/laser_1.txt') as ship_art:
             expected = f'{ship_art.read()}\n'
         self.assertEqual(expected, actual)
 
@@ -43,7 +43,7 @@ class Test(TestCase):
     def test_combat_boss_print_laser_2(self, mock_output, _, __):
         combat_boss(3)
         actual = mock_output.getvalue()
-        with open('../spaceship_ascii_art/laser_2.txt') as ship_art:
+        with open('./spaceship_ascii_art/laser_2.txt') as ship_art:
             expected = f'{ship_art.read()}\n'
         self.assertEqual(expected, actual)
 
@@ -104,17 +104,17 @@ class Test(TestCase):
         self.assertEqual(expected, actual)
 
     def test_combat_boss_guns_1_exists(self):
-        path = pathlib.Path('../spaceship_ascii_art/guns_1.txt')
+        path = pathlib.Path('./spaceship_ascii_art/guns_1.txt')
         self.assertTrue(path.is_file())
 
     def test_combat_boss_guns_2_exists(self):
-        path = pathlib.Path('../spaceship_ascii_art/guns_2.txt')
+        path = pathlib.Path('./spaceship_ascii_art/guns_2.txt')
         self.assertTrue(path.is_file())
 
     def test_combat_boss_laser_1_exists(self):
-        path = pathlib.Path('../spaceship_ascii_art/laser_1.txt')
+        path = pathlib.Path('./spaceship_ascii_art/laser_1.txt')
         self.assertTrue(path.is_file())
 
     def test_combat_boss_laser_2_exists(self):
-        path = pathlib.Path('../spaceship_ascii_art/laser_2.txt')
+        path = pathlib.Path('./spaceship_ascii_art/laser_2.txt')
         self.assertTrue(path.is_file())

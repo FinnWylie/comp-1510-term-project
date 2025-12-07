@@ -141,6 +141,9 @@ outer_test_board = {(0, 0): 'empty', (1, 0): 'empty', (0, 1): 'planet', (1, 1): 
 
 
 def main():
+    """
+    Drive the program.
+    """
     complete_quest(outer_test_character)
 
 

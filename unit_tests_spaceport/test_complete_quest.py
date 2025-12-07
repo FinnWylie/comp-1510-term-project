@@ -161,31 +161,31 @@ class Test(TestCase):
         self.assertEqual(expected, actual)
 
     def test_complete_quest_1_exists(self):
-        path = pathlib.Path('../text_files/complete_quest_1.txt')
+        path = pathlib.Path('./text_files/complete_quest_1.txt')
         self.assertTrue(path.is_file())
 
     def test_complete_quest_2_exists(self):
-        path = pathlib.Path('../text_files/complete_quest_2.txt')
+        path = pathlib.Path('./text_files/complete_quest_2.txt')
         self.assertTrue(path.is_file())
 
     def test_complete_quest_3_exists(self):
-        path = pathlib.Path('../text_files/complete_quest_3.txt')
+        path = pathlib.Path('./text_files/complete_quest_3.txt')
         self.assertTrue(path.is_file())
 
     def test_complete_quest_4_exists(self):
-        path = pathlib.Path('../text_files/complete_quest_4.txt')
+        path = pathlib.Path('./text_files/complete_quest_4.txt')
         self.assertTrue(path.is_file())
 
     def test_complete_quest_5_exists(self):
-        path = pathlib.Path('../text_files/complete_quest_5.txt')
+        path = pathlib.Path('./text_files/complete_quest_5.txt')
         self.assertTrue(path.is_file())
 
     def test_complete_quest_6_exists(self):
-        path = pathlib.Path('../text_files/complete_quest_6.txt')
+        path = pathlib.Path('./text_files/complete_quest_6.txt')
         self.assertTrue(path.is_file())
 
     def test_complete_quest_7_exists(self):
-        path = pathlib.Path('../text_files/complete_quest_7.txt')
+        path = pathlib.Path('./text_files/complete_quest_7.txt')
         self.assertTrue(path.is_file())
 
     @patch('builtins.input',

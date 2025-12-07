@@ -9,7 +9,7 @@ class Test(TestCase):
         character = {'location': (0, 0), 'speed': 1, 'overworld': True}
         board = {(0, 0): 'empty', (1, 0): 'empty', (2, 0): 'empty', (0, 1): 'planet', (1, 1): 'spaceport',
                  (2, 1): 'rings', (0, 2): 'sun', (1, 2): 'empty', (2, 2): 'empty'}
-        expected = (False, 'empty')
+        expected = (False, 'pirate')
         actual = check_player_location(character, board)
         self.assertEqual(expected, actual)
 

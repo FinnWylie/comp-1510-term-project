@@ -91,7 +91,6 @@ def check_player_location(character: dict, board: dict) -> tuple:
         return (False, 'spaceport')
     elif character['speed'] == 1 and board[tuple(character['location'])] == 'rings':
         return (True, 'rings_safe') if random.randint(1, 2) == 2 else (True, 'rings')  # 1 == death (50/50 odds)
-        # need to mention ^^^ in docstrings as it is relevant
     else:
         if board[tuple(character['location'])] == 'spaceport':
             return (True, 'spaceport')
@@ -128,8 +127,9 @@ def check_player_on_board(character: dict, board: dict) -> None:
 
 
 def main():
-    # move_character(character, board)
-    # check_player_on_board(character, board)
+    """
+    Drive the program.
+    """
     pass
 
 

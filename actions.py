@@ -252,7 +252,7 @@ def do_action(next_action: str, character: dict, board: dict) -> None:
         elif next_action == 'dock':
             check_quest_complete(character)
             level_up(character)
-        elif next_action in (0, 1, 2, 3, 4, 5):
+        elif next_action in ('0', '1', '2', '3', '4', '5'):
             character['speed'] = int(next_action)
         else:
             action_help(board, character, action_type='general')
