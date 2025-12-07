@@ -25,7 +25,6 @@ def timer(function_to_be_timed):
     return wrapper
 
 
-# TODO - Complete unittests
 def encounter_enemy(character: dict, board: dict) -> bool:
     """
     Will enter combat if the player is on a hostile space and the random chance is hit.
@@ -61,7 +60,6 @@ def encounter_enemy(character: dict, board: dict) -> bool:
         return True
 
 
-# TODO - Complete unittests
 def do_combat(difficulty: int) -> bool:
     """
     Calls combat_minigame a number of times based on the parameter 'difficulty'.
