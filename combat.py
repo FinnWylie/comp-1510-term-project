@@ -75,21 +75,23 @@ def do_combat(difficulty: int) -> bool:
     :postcondition: False if any combat was not passed
     :return: True or False
     """
-    input("A group of pirate ships appear around you, clearly targeting you. You know you will have to have a quick "
-          "trigger\nfinger to survive.\nWhen you were in the military there was a saying that was drilled into your "
+    print("A group of pirate ships appear around you, clearly targeting you.\nYou know you will have to have a quick "
+          "trigger finger to survive.\nWhen you were in the military there was a saying that was drilled into your "
           "head:\n\n\"Box-like with bullets, blast 'em with your big 'guns'.\n"
           "Lanky and rounded launching rays, light 'em up with your 'laser'.\"\n\nPress return to begin combat.")
+    input()
     counter = 0
     while counter < difficulty:
         combat_results = combat_minigame_helper()
         if combat_results:
-            counter += 1 if random.randint(1, 2) != 1 else 2
+            counter += 1 if random.randint(1, 2) == 1 else 2
         else:
             return False
+    print("You still have your skills, but you know it won't always be this easy.\nStaying in underspace "
+          "during these long trips would probably be a smart idea.")
     return True
 
 
-# TODO - Complete unittests
 def combat_minigame() -> bool:
     """
     Randomly chooses a ship for the player to 'fight', if the weapon type is correct they win, else loose.
