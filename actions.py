@@ -263,7 +263,6 @@ def do_action(next_action: str, character: dict, board: dict) -> None:
 # outer_test_board = {(0, 0): 'empty', (1, 0): 'empty', (0, 1): 'planet', (1, 1): 'spaceport'}
 
 
-# TODO - gatekeep dive behind level
 def main():
     """
     Drive the program.
