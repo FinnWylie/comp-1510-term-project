@@ -21,7 +21,6 @@ def create_quest_goals():
             'quest_7': ((12, 13), (0, 7), (2, 16), (2, 17), (3, 17), (17, 17), (18, 17), (3, 0), (18, 1))}
 
 
-# TODO - Complete unittests
 def complete_quest(character):
     """
     Prints the quest completion message line by line, and updates the number of quests completed.
@@ -86,7 +85,6 @@ def redirect_player(character):
     input()
 
 
-# TODO - Complete unittests
 def check_quest_complete(character):
     """
     If the character is at their quest's end location, complete_quest() will be called, else redirect_player().
@@ -106,7 +104,6 @@ def check_quest_complete(character):
         redirect_player(character)
 
 
-# TODO - Complete unittests
 def level_up(character):
     """
     When the player has completed 1, 2 or 3 trips they wil gain a level to character['ship_level']
