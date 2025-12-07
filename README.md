@@ -36,7 +36,22 @@ FinnWylie
 - ./text_files/factions_map.txt is a visual display of who controls what area \(& in turn chance if pirate attack).
   I don't suggest viewing this file until after the game has been beaten.
 - Line 24 of combat.py is the variable that controls the time for input during combat. Default value is 2.1 seconds,
-  if you would like/need to change this time, feel free.
+  if you would like/need to change this timing window, feel free.
+
+## Required information:
+
+# Code Review Checklist
+
+| Requirement                                              | Location                                                                                              |
+|----------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| **List and/or dictionary comprehensions used correctly** | `story_text_output.py` line 20: `tutorial_lines_list = [_ for _ in tutorial_text.read().split("\n")]` |
+| **Selection using if-statements**                        | `actions.py` line 28: `if action_type == 'general':`                                                  |
+| **Repetition using for-loop and/or while loop**          | `combat.py` line 70: `while counter < difficulty:`                                                    |
+| **Membership operator used correctly**                   | `actions.py` line 31: `if 'spaceport' in board[(character['location'])]:`                             |
+| **Range function used correctly**                        | `movement.py` line 29: `for each_space_moved in range(1, character['speed'] + 1):`                    |
+| **One or more functions from itertools**                 | `combat.py` line 3: `from itertools import cycle` used in `boss_order()` function line 143            |
+| **Random module used correctly**                         | `combat.py` line 2: `import random` used in line 58: `random.randint(1, 2)`                           |
+| **All output nicely formatted**                          | `story_text_output.py` line 49: `print("-" * 100, "\n")` creates separator lines                      |
 
 ## The Tutorial Text:
 

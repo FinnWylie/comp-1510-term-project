@@ -146,7 +146,7 @@ def get_desired_action(board: dict, character: dict) -> tuple:
 
     :param board: A dictionary of the board information
     :param character: A dictionary of character information
-    :precondition: board be dictionary
+    :precondition: board must be a dictionary
     :precondition: board must have coordinates of type tuple, containing two integers as keys
     :precondition: board must have and space information of type string as values
     :precondition: board space values must be one of the following:
