@@ -21,7 +21,8 @@ def timer(function_to_be_timed):
         start_time = time.perf_counter()
         value = function_to_be_timed(*args, **kwargs)
         end_time = time.perf_counter()
-        return True if value and float(f'{(end_time - start_time):.2f}') < 2.5 else False
+        max_combat_time = 2.1  # length in seconds of time for the player to input their weapon choice (default = 2.1)
+        return True if value and float(f'{(end_time - start_time):.2f}') < max_combat_time else False
 
     return wrapper
 
