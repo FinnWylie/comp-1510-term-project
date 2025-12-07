@@ -18,7 +18,7 @@ FinnWylie
 2. Go to terminal settings \(cmd + ,).
 3. Drag and drop map.terminal in to the profile display on the right.
 4. Open a terminal window with the profile 'Map' **DO NOT RESIZE THIS WINDOW** \(feel free to move it as you wish).
-5. In the map window navigate to the location of this project.
+5. In the map window navigate to the location of this project. (the text cursor is the same colour as the background)
 6. In the map terminal window run display_map.py \(this is an auto refreshing map that updates every few seconds).
    Its use is optional, but I highly recommend it.
 7. Open a second terminal window in the profile of your choice.
@@ -106,4 +106,10 @@ Map icons:
 - §§ Sun
 - :: Planetary rings
 
+Take these packages and head north of here to the small planet by the sun, Vesta.
 GLHF! (I am so sorry that you had to read this wall of text)
+
+## Spoilers
+
+Final boss coordinates are: !* )!
+This is encoded. look at your keyboard to figure it out.
