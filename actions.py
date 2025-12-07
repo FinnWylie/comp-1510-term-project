@@ -244,7 +244,7 @@ def do_action(next_action: str, character: dict, board: dict) -> None:
     :postcondition: character will be updated to reflect next_action
     :postcondition: add_character_to_map() will be called to display changes of the character's direction
     """
-    if next_action:
+    if next_action or next_action == 0:
         if next_action in ('north', 'south', 'east', 'west'):
             character['direction'] = next_action
         elif next_action in ('dive', 'surface'):
@@ -252,7 +252,7 @@ def do_action(next_action: str, character: dict, board: dict) -> None:
         elif next_action == 'dock':
             check_quest_complete(character)
             level_up(character)
-        elif next_action in ('0', '1', '2', '3', '4', '5'):
+        elif int(next_action) in (0, 1, 2, 3, 4, 5):
             character['speed'] = int(next_action)
         else:
             action_help(board, character, action_type='general')

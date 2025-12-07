@@ -22,8 +22,8 @@ def game():
     print_basic_tutorial()
     print_intro_text()
     add_character_to_map(character)
-    game_over = False
-    while character["trips_completed"] < 7 and not game_over:
+    game_over = [False, None]
+    while character["trips_completed"] < 7 and not game_over[0]:
         if character['speed'] == 0:
             next_action = get_desired_action(board, character)
             do_action(next_action[1], character, board)  # north, south, east, west, dive, surface, dock, help, speed
@@ -33,9 +33,11 @@ def game():
             time.sleep(0.5)
             do_action(get_speed(board, character)[1], character, board)
         if character["trips_completed"] == 6 or character['ship_level'] >= 3:
-            game_over = try_boss_encounter(character)  # False if not ready for boss or won, True if lost.
-    if game_over:
-        print_death_message('boss')
+            game_over = [try_boss_encounter(character), 'boss']  # False if not ready for boss or won, True if lost.
+        if board[character['location']] in ('sun', 'planet'):
+            game_over = [True, 'underspace']
+    if game_over[0]:
+        print_death_message(game_over[1])
 
 
 def make_character():
