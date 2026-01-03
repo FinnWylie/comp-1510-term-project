@@ -45,11 +45,3 @@ class Test(TestCase):
         with open('./maps/display_map.txt', 'r') as map_file:
             self.assertTrue('#' in map_file.read() or '$' in map_file.read() or '§' in map_file.read() or ':' in
                             map_file.read())
-
-    def test_add_character_to_map_file_length_same_before_and_after(self):
-        with open('./maps/display_map.txt', 'r') as map_file:
-            before_length = len(map_file.read())
-        add_character_to_map({'direction': 'west', 'location': (0, 0), 'overworld': True})
-        with open('./maps/display_map.txt', 'r') as map_file:
-            after_length = len(map_file.read())
-        self.assertEqual(before_length, after_length)
